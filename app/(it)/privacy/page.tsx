@@ -108,17 +108,18 @@ export default function PrivacyPage() {
 
         <h2 id="newsletter">8. Newsletter del gruppo Aura Network</h2>
         <p>
-          La newsletter è comune a tutte le strutture del gruppo Aura Network ({newsletter.structures.join(", ")}):
-          iscrivendoti ricevi le novità, gli eventi e le offerte di tutte. I dati di iscrizione sono condivisi con le
-          società che gestiscono queste strutture e sono usati solo per inviarti la newsletter.
+          Il modulo newsletter del sito (in fondo alle pagine e nel riquadro che può comparire durante la navigazione)
+          iscrive alla newsletter comune di tutte le strutture del gruppo Aura Network ({newsletter.structures.join(", ")}).
+          Per la newsletter il titolare del trattamento non è {hasLegalEntity ? legalEntity.name : "Playa Luna"} ma{" "}
+          <strong>{newsletter.controller}</strong>, che la gestisce per tutto il gruppo: i dati inseriti nel modulo vanno
+          direttamente al suo servizio di iscrizione e questo sito non li conserva.
         </p>
-        <ul>
-          <li><strong>Dati:</strong> email (e nome, se lo indichi), da quale sito o QR ti sei iscritto, data, indirizzo IP e testo del consenso accettato, conferma dell’iscrizione e, per ogni email, consegna, aperture e clic.</li>
-          <li><strong>Base giuridica:</strong> il tuo consenso (art. 6.1.a GDPR), confermato con un clic sul link che ti inviamo via email (doppia conferma).</li>
-          <li><strong>Fornitori:</strong> Resend Inc. (invio delle email), Neon Inc. e Vercel Inc. (archivio e servizio di iscrizione), che possono trattare dati negli Stati Uniti con le garanzie descritte al punto 5.</li>
-          <li><strong>Conservazione:</strong> fino alla disiscrizione; la prova del consenso e della disiscrizione è conservata per il tempo necessario a dimostrarli.</li>
-          <li><strong>Disiscrizione:</strong> in qualsiasi momento, da tutte le strutture o solo da alcune, con il link in fondo a ogni email, oppure scrivendo a <a href={`mailto:${email}`}>{email}</a>.</li>
-        </ul>
+        <p>
+          Ti iscrivi solo premendo il pulsante di iscrizione e confermando con il link che ricevi via email; puoi
+          disiscriverti in qualsiasi momento, da tutte le strutture o solo da alcune, con il link in fondo a ogni email.
+          Dati trattati, fornitori, tempi di conservazione e diritti sono descritti nell’
+          <a href={newsletter.privacyUrl} target="_blank" rel="noopener">informativa privacy della newsletter</a>.
+        </p>
       </article>
       </main>
       <SiteFooter />

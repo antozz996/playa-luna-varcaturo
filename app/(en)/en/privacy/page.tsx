@@ -112,17 +112,18 @@ export default function PrivacyPageEn() {
 
         <h2 id="newsletter">8. Aura Network group newsletter</h2>
         <p>
-          The newsletter is shared by all venues of the Aura Network group ({newsletter.structures.join(", ")}): by
-          subscribing you receive news, events and offers from all of them. Subscription data is shared with the companies
-          that run these venues and is used only to send you the newsletter.
+          The newsletter form on this site (at the bottom of the pages and in the box that may appear while you browse)
+          subscribes you to the shared newsletter of all venues of the Aura Network group ({newsletter.structures.join(", ")}).
+          For the newsletter the data controller is not {hasLegalEntity ? legalEntity.name : "Playa Luna"} but{" "}
+          <strong>{newsletter.controller}</strong>, which runs it for the whole group: the data you enter goes straight
+          to its signup service and this site does not store it.
         </p>
-        <ul>
-          <li><strong>Data:</strong> email (and name, if you give it), the site or QR code you subscribed from, date, IP address and the consent text you accepted, confirmation of the subscription and, for each email, delivery, opens and clicks.</li>
-          <li><strong>Legal basis:</strong> your consent (art. 6.1.a GDPR), confirmed by clicking the link we send you by email (double opt-in).</li>
-          <li><strong>Providers:</strong> Resend Inc. (email delivery), Neon Inc. and Vercel Inc. (storage and signup service), which may process data in the United States with the safeguards described in section 5.</li>
-          <li><strong>Retention:</strong> until you unsubscribe; proof of consent and of unsubscription is kept for as long as needed to demonstrate them.</li>
-          <li><strong>Unsubscribe:</strong> at any time, from all venues or only some, using the link at the bottom of every email, or by writing to <a href={`mailto:${email}`}>{email}</a>.</li>
-        </ul>
+        <p>
+          You subscribe only by pressing the subscribe button and confirming with the link you receive by email; you can
+          unsubscribe at any time, from all venues or only some, using the link at the bottom of every email. Data
+          processed, providers, retention and your rights are described in the{" "}
+          <a href={newsletter.privacyUrl} target="_blank" rel="noopener">newsletter privacy notice</a> (in Italian).
+        </p>
       </article>
       </main>
       <SiteFooter locale="en" />

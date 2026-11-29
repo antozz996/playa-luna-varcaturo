@@ -995,18 +995,10 @@ footer {
 }
 
 .newsletter-consent {
-  display: flex;
-  gap: 10px;
-  margin-top: 16px;
+  margin-top: 14px;
   color: rgba(255, 255, 255, 0.66);
   font-size: 12px;
   line-height: 1.55;
-}
-
-.newsletter-consent input {
-  flex: none;
-  margin-top: 2px;
-  accent-color: var(--coral);
 }
 
 .newsletter-consent a {
@@ -1034,6 +1026,182 @@ footer {
 .newsletter-trap {
   position: absolute;
   left: -9999px;
+}
+
+/* Popup newsletter */
+.nl-popup-backdrop {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(39, 37, 31, 0.55);
+  animation: nl-fade 0.35s ease-out;
+}
+
+.nl-popup {
+  position: relative;
+  display: grid;
+  width: min(760px, 100%);
+  overflow: hidden;
+  grid-template-columns: 300px 1fr;
+  border-radius: 6px;
+  background: var(--linen);
+  color: var(--ink);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+  animation: nl-rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.nl-popup-media {
+  position: relative;
+  min-height: 460px;
+}
+
+.nl-popup-media img {
+  object-fit: cover;
+}
+
+.nl-popup-body {
+  padding: 44px 40px 30px;
+}
+
+.nl-popup-close {
+  position: absolute;
+  z-index: 1;
+  top: 10px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.nl-popup-eyebrow {
+  margin-bottom: 12px;
+  color: var(--coral-strong);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.nl-popup h2 {
+  margin-bottom: 14px;
+  font-size: clamp(28px, 3vw, 36px);
+  line-height: 1.05;
+}
+
+.nl-popup-text,
+.nl-popup-done {
+  margin-bottom: 14px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.nl-popup-perks {
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.nl-popup-perks li {
+  position: relative;
+  padding-left: 22px;
+}
+
+.nl-popup-perks li::before {
+  position: absolute;
+  left: 0;
+  color: var(--coral);
+  content: "✓";
+  font-weight: 700;
+}
+
+.nl-popup form input[type="email"] {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+}
+
+.nl-popup form input[type="email"]:focus-visible {
+  border-color: var(--coral);
+  outline: none;
+}
+
+.nl-popup-submit {
+  width: 100%;
+  padding: 15px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--coral);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.nl-popup-submit:hover,
+.nl-popup-submit:focus-visible {
+  background: var(--coral-strong);
+}
+
+.nl-popup-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.nl-popup-consent {
+  margin-top: 12px;
+  color: rgba(39, 37, 31, 0.68);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.nl-popup-consent a {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.nl-popup-error {
+  margin-top: 10px;
+  color: var(--coral-strong);
+  font-size: 14px;
+}
+
+.nl-popup-decline {
+  display: block;
+  margin: 14px auto 0;
+  padding: 6px 10px;
+  border: 0;
+  background: transparent;
+  color: rgba(39, 37, 31, 0.7);
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@keyframes nl-fade {
+  from { opacity: 0; }
+}
+
+@keyframes nl-rise {
+  from { opacity: 0; transform: translateY(24px); }
 }
 
 .whatsapp-float {
@@ -1887,6 +2055,28 @@ footer {
 
   .newsletter-row {
     flex-direction: column;
+  }
+
+  /* Su mobile: pannello in basso, la pagina resta visibile sopra */
+  .nl-popup-backdrop {
+    align-items: end;
+    padding: 0;
+    background: rgba(39, 37, 31, 0.35);
+  }
+
+  .nl-popup {
+    max-height: 88dvh;
+    overflow-y: auto;
+    grid-template-columns: 1fr;
+    border-radius: 14px 14px 0 0;
+  }
+
+  .nl-popup-media {
+    display: none;
+  }
+
+  .nl-popup-body {
+    padding: 30px 22px 22px;
   }
 
   .whatsapp-float {

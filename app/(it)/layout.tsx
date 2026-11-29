@@ -3,6 +3,7 @@ import "../globals.css";
 import "../food-gallery-three.css";
 import { AnalyticsConsent } from "@/app/components/analytics-consent";
 import { WhatsappSource } from "@/app/components/whatsapp-source";
+import { NewsletterPopup } from "@/app/components/newsletter-popup";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://playaluna.it"),
@@ -59,6 +60,7 @@ export default function RootLayout({
         <a className="skip-link" href="#main">Vai al contenuto</a>
         {children}
         <AnalyticsConsent />
+        <NewsletterPopup />
         <WhatsappSource />
       </body>
     </html>

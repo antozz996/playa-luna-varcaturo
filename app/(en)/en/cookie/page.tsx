@@ -19,6 +19,8 @@ export const metadata: Metadata = {
 const technical = [
   { name: "playaluna-analytics-consent", provider: "Playa Luna (localStorage)", purpose: "Remembers your choice in the cookie banner", duration: "6 months" },
   { name: "playaluna-source", provider: "Playa Luna (sessionStorage)", purpose: "Remembers where you came from (e.g. Instagram, Google) to add a short code, such as [IG], at the end of the WhatsApp message you choose to send us. It is not sent to anyone until you send the message yourself", duration: "Until the tab is closed" },
+  { name: "playaluna-newsletter-popup", provider: "Playa Luna (localStorage)", purpose: "Remembers that you closed the newsletter box, so it is not shown again", duration: "21 days" },
+  { name: "playaluna-newsletter-subscribed", provider: "Playa Luna (localStorage)", purpose: "Remembers that you already subscribed to the newsletter, so you are not asked again. It does not contain your email", duration: "Until you clear the site data" },
 ];
 
 const analytics = [

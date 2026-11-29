@@ -4,6 +4,7 @@ import "../globals.css";
 import "../food-gallery-three.css";
 import { AnalyticsConsent } from "@/app/components/analytics-consent";
 import { WhatsappSource } from "@/app/components/whatsapp-source";
+import { NewsletterPopup } from "@/app/components/newsletter-popup";
 import { ui } from "@/app/lib/i18n";
 
 export const metadata: Metadata = {
@@ -39,6 +40,7 @@ export default function EnglishRootLayout({ children }: Readonly<{ children: Rea
         <a className="skip-link" href="#main">{ui.en.skipLink}</a>
         {children}
         <AnalyticsConsent locale="en" />
+        <NewsletterPopup locale="en" />
         <WhatsappSource />
       </body>
     </html>

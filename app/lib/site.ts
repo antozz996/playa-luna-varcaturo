@@ -84,6 +84,8 @@ export const hasLegalEntity = Boolean(legalEntity.name && legalEntity.vatNumber 
 /** Newsletter comune del gruppo Aura Network: chi si iscrive qui riceve le novità di tutte le strutture. */
 export const newsletter = {
   endpoint: "https://aura-newsletter.vercel.app/api/iscrizione",
+  privacyUrl: "https://aura-newsletter.vercel.app/privacy",
+  controller: "Hotel Jonathan S.r.l.",
   structures: ["Hotel La Costiera", "Playa Luna", "Damai Garden", "Varcadoro", "Culto", "No Name", "JOIA", "Key Beach", "Naturale", "Fior d'Acqua"],
 };
 
