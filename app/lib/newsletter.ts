@@ -11,14 +11,14 @@ const names = newsletter.structures.join(", ");
 /** Stesso testo della versione di consenso 2026-11-v3 registrata dal servizio newsletter. */
 export const newsletterCopy = {
   it: {
-    consent: `Iscrivendoti ricevi via email novità, eventi e offerte di tutte le strutture del gruppo Aura Network (${names}). Titolare: ${newsletter.controller}. Puoi disiscriverti da tutte o solo da alcune in qualsiasi momento dal link in ogni email.`,
+    consent: `Iscrivendoti ricevi via email novità, eventi e offerte di tutte le strutture del gruppo Aura Network (${names}). Titolare del trattamento è ${newsletter.controller}, puoi disiscriverti da tutte o solo da alcune in qualsiasi momento dal link in ogni email.`,
     privacy: "Informativa privacy",
     email: "La tua email",
     sending: "Invio…",
     error: "Connessione non riuscita. Riprova tra poco.",
   },
   en: {
-    consent: `By subscribing you receive news, events and offers by email from all venues of the Aura Network group (${names}). Data controller: ${newsletter.controller}. You can unsubscribe from all or some of them at any time using the link in every email.`,
+    consent: `By subscribing you receive news, events and offers by email from all venues of the Aura Network group (${names}). The data controller is ${newsletter.controller}; you can unsubscribe from all or some of them at any time using the link in every email.`,
     privacy: "Privacy notice",
     email: "Your email",
     sending: "Sending…",
