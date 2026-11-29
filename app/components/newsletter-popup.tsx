@@ -177,8 +177,7 @@ export function NewsletterPopup({ locale = "it" }: { locale?: Locale }) {
                 </button>
                 {state.kind === "error" && <p className="nl-popup-error" role="alert">{state.message}</p>}
                 <p className="nl-popup-consent">
-                  {t.consent}{" "}
-                  <a href={newsletter.privacyUrl} target="_blank" rel="noopener">{t.privacy}</a>.
+                  {t.consent} · <a href={newsletter.privacyUrl} target="_blank" rel="noopener">{t.privacy}</a>
                 </p>
               </form>
               <button type="button" className="nl-popup-decline" onClick={close}>{t.decline}</button>

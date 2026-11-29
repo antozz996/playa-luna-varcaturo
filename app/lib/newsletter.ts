@@ -6,19 +6,18 @@
 import { newsletter } from "./site";
 import type { Locale } from "./i18n";
 
-const names = newsletter.structures.join(", ");
-
-/** Stesso testo della versione di consenso 2026-11-v3 registrata dal servizio newsletter. */
+/** Stesso testo della versione di consenso 2026-11-v4 registrata dal servizio newsletter (fonte = playaluna-*).
+ *  Informativa a strati: l'elenco delle strutture e il resto sono nell'informativa linkata accanto. */
 export const newsletterCopy = {
   it: {
-    consent: `Iscrivendoti ricevi via email novità, eventi e offerte di tutte le strutture del gruppo Aura Network (${names}). Titolare del trattamento è ${newsletter.controller}, puoi disiscriverti da tutte o solo da alcune in qualsiasi momento dal link in ogni email.`,
+    consent: `Iscrivendoti ti scriviamo solo quando ne vale la pena: serate, eventi e offerte di Playa Luna e delle altre strutture Aura Network. Esci quando vuoi, con un clic. Titolare ${newsletter.controller}`,
     privacy: "Informativa privacy",
     email: "La tua email",
     sending: "Invio…",
     error: "Connessione non riuscita. Riprova tra poco.",
   },
   en: {
-    consent: `By subscribing you receive news, events and offers by email from all venues of the Aura Network group (${names}). The data controller is ${newsletter.controller}; you can unsubscribe from all or some of them at any time using the link in every email.`,
+    consent: `Subscribe and we'll only write when it's worth it: nights, events and offers from Playa Luna and the other Aura Network venues. Leave anytime, in one click. Controller ${newsletter.controller}`,
     privacy: "Privacy notice",
     email: "Your email",
     sending: "Sending…",

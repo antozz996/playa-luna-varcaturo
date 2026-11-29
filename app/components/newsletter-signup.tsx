@@ -55,8 +55,7 @@ export function NewsletterSignup({ locale = "it" }: { locale?: Locale }) {
             <button type="submit" disabled={state.kind === "sending"}>{state.kind === "sending" ? t.sending : t.submit}</button>
           </div>
           <p className="newsletter-consent">
-            {t.consent}{" "}
-            <a href={newsletter.privacyUrl} target="_blank" rel="noopener">{t.privacy}</a>.
+            {t.consent} · <a href={newsletter.privacyUrl} target="_blank" rel="noopener">{t.privacy}</a>
           </p>
           {state.kind === "error" && <p className="newsletter-error" role="alert">{state.message}</p>}
         </form>
