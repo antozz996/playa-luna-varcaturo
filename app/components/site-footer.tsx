@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ui, type Locale } from "../lib/i18n";
+import { NewsletterSignup } from "./newsletter-signup";
 import {
   address,
   beachPhoneHref,
@@ -19,6 +20,7 @@ export function SiteFooter({ locale = "it" }: { locale?: Locale }) {
   const f = t.footer;
   return (
     <footer id="contact">
+      <NewsletterSignup locale={locale} />
       <div className="shell footer-grid">
         <div className="footer-brand">
           <Link className="brand-logo-link footer-logo-link" href={locale === "en" ? "/en" : "/"} aria-label={t.homeLabel}>

@@ -916,6 +916,126 @@ footer {
   text-align: right;
 }
 
+/* Newsletter del gruppo Aura, in testa al footer */
+.newsletter {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  margin-bottom: 80px;
+  padding-bottom: 70px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.newsletter h2 {
+  margin-bottom: 16px;
+  color: var(--white);
+  font-size: clamp(30px, 3.4vw, 46px);
+  line-height: 1.05;
+}
+
+.newsletter-text > p:last-child {
+  max-width: 460px;
+  color: rgba(255, 255, 255, 0.78);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.newsletter-form {
+  align-self: end;
+}
+
+.newsletter-row {
+  display: flex;
+  gap: 10px;
+}
+
+.newsletter-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--white);
+  font: inherit;
+  font-size: 15px;
+}
+
+.newsletter-row input::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.newsletter-row input:focus-visible {
+  border-color: var(--coral);
+  outline: none;
+}
+
+.newsletter-row button {
+  padding: 15px 26px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--coral);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.newsletter-row button:hover,
+.newsletter-row button:focus-visible {
+  background: var(--coral-strong);
+}
+
+.newsletter-row button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.newsletter-consent {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  color: rgba(255, 255, 255, 0.66);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.newsletter-consent input {
+  flex: none;
+  margin-top: 2px;
+  accent-color: var(--coral);
+}
+
+.newsletter-consent a {
+  color: var(--white);
+  text-decoration: underline;
+}
+
+.newsletter-done,
+.newsletter-error {
+  align-self: end;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.newsletter-done {
+  color: var(--white);
+}
+
+.newsletter-error {
+  margin-top: 12px;
+  color: #ffb39f;
+}
+
+.newsletter-trap {
+  position: absolute;
+  left: -9999px;
+}
+
 .whatsapp-float {
   position: fixed;
   z-index: 30;
@@ -1756,6 +1876,17 @@ footer {
 
   .footer-bottom p:last-child {
     text-align: left;
+  }
+
+  .newsletter {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-bottom: 60px;
+    padding-bottom: 50px;
+  }
+
+  .newsletter-row {
+    flex-direction: column;
   }
 
   .whatsapp-float {

@@ -81,6 +81,12 @@ export const legalEntity = {
 
 export const hasLegalEntity = Boolean(legalEntity.name && legalEntity.vatNumber && legalEntity.registeredOffice);
 
+/** Newsletter comune del gruppo Aura Network: chi si iscrive qui riceve le novità di tutte le strutture. */
+export const newsletter = {
+  endpoint: "https://aura-newsletter.vercel.app/api/iscrizione",
+  structures: ["Hotel La Costiera", "Playa Luna", "Damai Garden", "Varcadoro", "Culto", "No Name", "JOIA", "Key Beach", "Naturale", "Fior d'Acqua"],
+};
+
 export const address = {
   streetAddress: "Via Marina di Varcaturo, 42",
   postalCode: "80014",

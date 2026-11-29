@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const isDev = process.env.NODE_ENV !== "production";
 
 // Third parties: Google Analytics (gtag) and Microsoft Clarity, loaded by analytics-consent.tsx.
+// aura-newsletter.vercel.app: newsletter signup of the Aura Network group (newsletter-signup.tsx).
 const contentSecurityPolicy = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms https://connect.facebook.net`,
@@ -10,7 +11,7 @@ const contentSecurityPolicy = [
   "img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com https://*.clarity.ms https://c.bing.com https://www.facebook.com",
   "font-src 'self' data:",
   "media-src 'self'",
-  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.clarity.ms https://c.bing.com https://www.facebook.com https://connect.facebook.net",
+  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.clarity.ms https://c.bing.com https://www.facebook.com https://connect.facebook.net https://aura-newsletter.vercel.app",
   "object-src 'self'",
   "frame-src 'self'",
   "frame-ancestors 'none'",

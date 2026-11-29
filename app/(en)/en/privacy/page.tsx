@@ -3,7 +3,7 @@ import Link from "next/link";
 import { SiteFooter } from "@/app/components/site-footer";
 import { SiteHeader } from "@/app/components/site-header";
 import { languageAlternates } from "@/app/lib/i18n";
-import { address, hasLegalEntity, legalEntity, pageOpenGraph } from "@/app/lib/site";
+import { address, hasLegalEntity, legalEntity, newsletter, pageOpenGraph } from "@/app/lib/site";
 
 const description = "How the Playa Luna website processes personal data (art. 13 of EU Regulation 2016/679, GDPR).";
 
@@ -24,7 +24,7 @@ export default function PrivacyPageEn() {
       <article className="legal-page shell">
         <p className="eyebrow">Notice under art. 13 GDPR</p>
         <h1>Privacy Policy</h1>
-        <p className="legal-updated">Last updated: 10 November 2026</p>
+        <p className="legal-updated">Last updated: 29 November 2026</p>
         <p>
           This is an English translation for convenience. In case of discrepancy, the{" "}
           <Link href="/privacy" hrefLang="it">Italian version</Link> prevails.
@@ -58,8 +58,8 @@ export default function PrivacyPageEn() {
           <strong>Advertising data:</strong> only if you consent, the Meta Pixel tells Meta the pages visited, the clicks on
           WhatsApp and phone and technical browser identifiers (cookies, IP address, device).{" "}
           <strong>Data you send us:</strong> when you contact us by phone, WhatsApp or email we process the data you
-          choose to share (name, number, date and details of the booking or event). The site has no data collection
-          forms.
+          choose to share (name, number, date and details of the booking or event). The only form on the site is the
+          newsletter signup, described in section 8.
         </p>
 
         <h2>3. Purposes and legal bases</h2>
@@ -109,6 +109,20 @@ export default function PrivacyPageEn() {
           right to lodge a complaint with the Italian data protection authority, Garante per la protezione dei dati
           personali (<a href="https://www.garanteprivacy.it" target="_blank" rel="noreferrer">www.garanteprivacy.it</a>).
         </p>
+
+        <h2 id="newsletter">8. Aura Network group newsletter</h2>
+        <p>
+          The newsletter is shared by all venues of the Aura Network group ({newsletter.structures.join(", ")}): by
+          subscribing you receive news, events and offers from all of them. Subscription data is shared with the companies
+          that run these venues and is used only to send you the newsletter.
+        </p>
+        <ul>
+          <li><strong>Data:</strong> email (and name, if you give it), the site or QR code you subscribed from, date, IP address and the consent text you accepted, confirmation of the subscription and, for each email, delivery, opens and clicks.</li>
+          <li><strong>Legal basis:</strong> your consent (art. 6.1.a GDPR), confirmed by clicking the link we send you by email (double opt-in).</li>
+          <li><strong>Providers:</strong> Resend Inc. (email delivery), Neon Inc. and Vercel Inc. (storage and signup service), which may process data in the United States with the safeguards described in section 5.</li>
+          <li><strong>Retention:</strong> until you unsubscribe; proof of consent and of unsubscription is kept for as long as needed to demonstrate them.</li>
+          <li><strong>Unsubscribe:</strong> at any time, from all venues or only some, using the link at the bottom of every email, or by writing to <a href={`mailto:${email}`}>{email}</a>.</li>
+        </ul>
       </article>
       </main>
       <SiteFooter locale="en" />

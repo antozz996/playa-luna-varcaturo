@@ -3,7 +3,7 @@ import { languageAlternates } from "@/app/lib/i18n";
 import Link from "next/link";
 import { SiteFooter } from "@/app/components/site-footer";
 import { SiteHeader } from "@/app/components/site-header";
-import { address, hasLegalEntity, legalEntity, pageOpenGraph } from "@/app/lib/site";
+import { address, hasLegalEntity, legalEntity, newsletter, pageOpenGraph } from "@/app/lib/site";
 
 const description = "Informativa sul trattamento dei dati personali del sito Playa Luna (art. 13 Regolamento UE 2016/679).";
 
@@ -24,7 +24,7 @@ export default function PrivacyPage() {
       <article className="legal-page shell">
         <p className="eyebrow">Informativa ai sensi dell’art. 13 GDPR</p>
         <h1>Privacy Policy</h1>
-        <p className="legal-updated">Ultimo aggiornamento: 10 novembre 2026</p>
+        <p className="legal-updated">Ultimo aggiornamento: 29 novembre 2026</p>
 
         <h2>1. Titolare del trattamento</h2>
         {hasLegalEntity ? (
@@ -54,8 +54,8 @@ export default function PrivacyPage() {
           <strong>Dati per la pubblicità:</strong> solo se acconsenti, il Pixel di Meta comunica a Meta le pagine visitate,
           i clic su WhatsApp e telefono e identificativi tecnici del browser (cookie, indirizzo IP, dispositivo).{" "}
           <strong>Dati che ci invii tu:</strong> quando ci contatti per telefono, WhatsApp o email trattiamo i dati che
-          scegli di comunicarci (nome, numero, data e dettagli della prenotazione o dell’evento). Il sito non contiene
-          moduli di raccolta dati.
+          scegli di comunicarci (nome, numero, data e dettagli della prenotazione o dell’evento). L’unico modulo del sito
+          è l’iscrizione alla newsletter, descritta al punto 8.
         </p>
 
         <h2>3. Finalità e basi giuridiche</h2>
@@ -105,6 +105,20 @@ export default function PrivacyPage() {
           di proporre reclamo al Garante per la protezione dei dati personali (
           <a href="https://www.garanteprivacy.it" target="_blank" rel="noreferrer">www.garanteprivacy.it</a>).
         </p>
+
+        <h2 id="newsletter">8. Newsletter del gruppo Aura Network</h2>
+        <p>
+          La newsletter è comune a tutte le strutture del gruppo Aura Network ({newsletter.structures.join(", ")}):
+          iscrivendoti ricevi le novità, gli eventi e le offerte di tutte. I dati di iscrizione sono condivisi con le
+          società che gestiscono queste strutture e sono usati solo per inviarti la newsletter.
+        </p>
+        <ul>
+          <li><strong>Dati:</strong> email (e nome, se lo indichi), da quale sito o QR ti sei iscritto, data, indirizzo IP e testo del consenso accettato, conferma dell’iscrizione e, per ogni email, consegna, aperture e clic.</li>
+          <li><strong>Base giuridica:</strong> il tuo consenso (art. 6.1.a GDPR), confermato con un clic sul link che ti inviamo via email (doppia conferma).</li>
+          <li><strong>Fornitori:</strong> Resend Inc. (invio delle email), Neon Inc. e Vercel Inc. (archivio e servizio di iscrizione), che possono trattare dati negli Stati Uniti con le garanzie descritte al punto 5.</li>
+          <li><strong>Conservazione:</strong> fino alla disiscrizione; la prova del consenso e della disiscrizione è conservata per il tempo necessario a dimostrarli.</li>
+          <li><strong>Disiscrizione:</strong> in qualsiasi momento, da tutte le strutture o solo da alcune, con il link in fondo a ogni email, oppure scrivendo a <a href={`mailto:${email}`}>{email}</a>.</li>
+        </ul>
       </article>
       </main>
       <SiteFooter />
