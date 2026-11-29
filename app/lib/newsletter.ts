@@ -10,15 +10,16 @@ import type { Locale } from "./i18n";
  *  Informativa a strati: l'elenco delle strutture e il resto sono nell'informativa linkata accanto. */
 export const newsletterCopy = {
   it: {
-    consent: `Iscrivendoti ti scriviamo solo quando ne vale la pena: serate, eventi e offerte di Playa Luna e delle altre strutture Aura Network. Esci quando vuoi, con un clic. Titolare ${newsletter.controller}`,
-    privacy: "Informativa privacy",
+    consent: `Iscrivendoti ti scriviamo solo quando ne vale la pena: serate, eventi e offerte di Playa Luna e delle altre strutture Aura Network. Esci quando vuoi, con un clic.`,
+    // Il titolare (Hotel Jonathan S.r.l.) è dichiarato nell'informativa: il link lo annuncia nel testo.
+    privacy: "Privacy e titolare",
     email: "La tua email",
     sending: "Invio…",
     error: "Connessione non riuscita. Riprova tra poco.",
   },
   en: {
-    consent: `Subscribe and we'll only write when it's worth it: nights, events and offers from Playa Luna and the other Aura Network venues. Leave anytime, in one click. Controller ${newsletter.controller}`,
-    privacy: "Privacy notice",
+    consent: `Subscribe and we'll only write when it's worth it: nights, events and offers from Playa Luna and the other Aura Network venues. Leave anytime, in one click.`,
+    privacy: "Privacy & data controller",
     email: "Your email",
     sending: "Sending…",
     error: "Connection failed. Please try again shortly.",
