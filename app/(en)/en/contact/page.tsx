@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { googleReviews } from "@/app/lib/reviews";
 import Image from "next/image";
 import { SiteFooter } from "@/app/components/site-footer";
 import { SiteHeader } from "@/app/components/site-header";
@@ -70,6 +71,7 @@ export default function ContactPageEn() {
           ))}
         </dl>
         <p>In the evening the venue is open for private events only.</p>
+        <p><a className="text-link" href={googleReviews.writeUrl} target="_blank" rel="noreferrer" data-event="google_review_write">Been to Playa Luna? Leave a review on Google <span aria-hidden="true">↗</span></a></p>
       </section>
       <Faq items={contactFaqsEn} locale="en" />
       </main>

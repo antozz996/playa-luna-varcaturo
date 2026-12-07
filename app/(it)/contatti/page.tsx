@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { googleReviews } from "@/app/lib/reviews";
 import { languageAlternates } from "@/app/lib/i18n";
 import Image from "next/image";
 import { SiteFooter } from "@/app/components/site-footer";
@@ -65,6 +66,7 @@ export default function ContactsPage() {
           <div><dt>{openingHours.restaurant.label}</dt><dd>{openingHours.restaurant.opens} – {openingHours.restaurant.closes}<span>{openingHours.restaurant.months}</span></dd></div>
         </dl>
         <p>{openingHours.evening}</p>
+        <p><a className="text-link" href={googleReviews.writeUrl} target="_blank" rel="noreferrer" data-event="google_review_write">Sei stato da noi? Lascia una recensione su Google <span aria-hidden="true">↗</span></a></p>
       </section>
       <Faq items={contactFaqs} />
       </main>

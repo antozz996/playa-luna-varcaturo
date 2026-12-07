@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ui, type Locale } from "../lib/i18n";
 import { CookiePreferencesButton } from "./cookie-preferences-button";
 import { NewsletterSignup } from "./newsletter-signup";
+import { googleReviews } from "../lib/reviews";
 import {
   address,
   beachPhoneHref,
@@ -45,6 +46,7 @@ export function SiteFooter({ locale = "it" }: { locale?: Locale }) {
           <p className="footer-label">{f.follow}</p>
           <a href="https://www.instagram.com/lidoplayaluna/" target="_blank" rel="noreferrer" data-event="instagram_click">Instagram <span aria-hidden="true">↗</span></a>
           <a href="https://www.facebook.com/Complesso.Playa.Luna/" target="_blank" rel="noreferrer" data-event="facebook_click">Facebook <span aria-hidden="true">↗</span></a>
+          <a href={googleReviews.writeUrl} target="_blank" rel="noreferrer" data-event="google_review_write">{locale === "en" ? "Review us on Google" : "Recensiscici su Google"} <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <div className="shell footer-bottom">

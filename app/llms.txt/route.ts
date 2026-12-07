@@ -27,7 +27,7 @@ export function GET() {
 
   const text = `# Playa Luna
 
-> Beach club, ristorante sul mare, piscina per bambini, eventi privati e matrimoni a ${address.area}, ${address.locality} (Napoli), con ${islandOnHorizon} di fronte.
+> Beach club, ristorante sul mare, piscina per bambini, eventi privati e matrimoni a ${address.area}, ${address.locality} (${address.region}), sul litorale a nord di Napoli, con ${islandOnHorizon} di fronte.
 
 Indirizzo: ${address.streetAddress}, ${address.postalCode} ${address.locality} (${address.region}), Italia.
 Società: ${legalEntity.name}, P.IVA ${legalEntity.vatNumber}.

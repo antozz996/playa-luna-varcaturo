@@ -96,10 +96,10 @@ export const newsletter = {
 
 export const address = {
   streetAddress: "Via Marina di Varcaturo, 42",
-  postalCode: "80014",
-  locality: "Giugliano in Campania",
+  postalCode: "81030",
+  locality: "Castel Volturno",
   area: "Marina di Varcaturo",
-  region: "NA",
+  region: "CE",
   country: "IT",
 };
 

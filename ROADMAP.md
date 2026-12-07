@@ -195,7 +195,7 @@ Già fatti o scelti in precedenza, quindi esclusi: codice fonte nei messaggi Wha
 
 ## 3. Fiducia e contatti (settimane 2-4)
 - [x] Blocco "Dicono di noi" con 3-5 recensioni Google reali (nome, mese, fonte) e voto medio su home, /wedding, /eventi e /beach-club (CR-05). Fatto il 7/12: solo recensioni degli ultimi 6 mesi, anche su /ristorante-sul-mare e /en; dati in `app/lib/reviews.ts`, da aggiornare a ogni stagione.
-- [~] URL della scheda Google in `hasMap` e `sameAs`; link "Lascia una recensione" in /contatti e nel footer (PO-04). Fatto: `mapsUrl` = scheda reale (cid 6454711674254836620) in hasMap e sameAs; link "Lascia una recensione" nel blocco recensioni. Da decidere: link anche in /contatti e nel footer. Nota NAP: la scheda Google indica "Via Marina di Varcaturo 42, 81030 Castel Volturno CE", il sito "80014 Giugliano in Campania (NA)".
+- [x] URL della scheda Google in `hasMap` e `sameAs`; link "Lascia una recensione" in /contatti e nel footer (PO-04). Fatto: `mapsUrl` = scheda reale (cid 6454711674254836620) in hasMap e sameAs; link "Lascia una recensione" nel blocco recensioni. Link anche in /contatti (IT/EN) e nel footer. NAP allineato alla scheda Google e alla visura: Via Marina di Varcaturo 42, 81030 Castel Volturno (CE) (decisione del 7/12).
 - [ ] Email visibile in footer e /contatti; form breve per eventi e matrimoni con promessa di risposta e pagina /grazie (CR-03, CR-11).
 - [ ] _Da decidere_: prezzi indicativi "da €" o fasce di budget, oggi non pubblicati per scelta (CR-06).
 - [ ] _Da decidere_: "Personalizza" con consenso separato per statistiche e marketing, oggi consenso unico per scelta. Il Garante chiede un consenso per finalità (LP-03).
