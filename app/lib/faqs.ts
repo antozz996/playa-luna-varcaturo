@@ -249,3 +249,90 @@ export const restaurantFaqsEn: FaqItem[] = [
 ];
 
 export const contactFaqsEn: FaqItem[] = [hoursEn, whereEn, parkingEn, petsEn, accessibilityEn];
+export const poolFaqsEn: FaqItem[] = [
+  {
+    question: "When is the pool open?",
+    answer: `It is an outdoor pool, open every day from ${h.beachSeason.opens} to ${h.beachSeason.closes} together with the beach, from May to September.`,
+  },
+  {
+    question: "Is the pool included with the umbrella?",
+    answer: "No, the pool has a separate entrance. Message us on WhatsApp for availability, rates and conditions.",
+  },
+  {
+    question: "Who is the pool for?",
+    answer: "It is designed above all for children and families, inside the Playa Luna venue.",
+  },
+  {
+    question: "What other facilities are there?",
+    answer: "In the same venue you will find the equipped beach, the bar and restaurant, showers and changing rooms, Wi-Fi and free parking.",
+  },
+  accessibilityEn,
+];
+
+export const eventFaqsEn: FaqItem[] = [
+  {
+    question: "What kind of events do you host?",
+    answer: "18th birthdays, birthdays, graduations, private parties, ceremonies, weddings and corporate events, all year round.",
+  },
+  {
+    question: "How many guests can you host?",
+    answer: `Up to ${e.maxGuestsSeated} guests for a seated dinner, across the beach, the pergola terrace by the sea, the indoor hall and the pool area.`,
+  },
+  {
+    question: "Can events be held in the evening?",
+    answer: `Yes: in the evening the venue is reserved for private events, only one per night, and the party can go on until ${e.partyUntil.replace(":00", "")} am.`,
+  },
+  {
+    question: "What if it rains?",
+    answer: "There is always an indoor plan B in the hall.",
+  },
+  {
+    question: "How do I ask for a quote?",
+    answer: `Message us on WhatsApp or call ${eventPhoneNumber} with the date, number of guests and type of occasion.`,
+  },
+  parkingEn,
+  accessibilityEn,
+];
+
+export const weddingFaqsEn: FaqItem[] = [
+  {
+    question: "How many guests can you host?",
+    answer: `Up to ${e.maxGuestsSeated} guests for a seated dinner.`,
+  },
+  {
+    question: "Can we hold the ceremony at the venue?",
+    answer: "Yes, both civil and symbolic ceremonies, on the beach too.",
+  },
+  {
+    question: "What spaces do you have?",
+    answer: "The beach, the pergola terrace by the sea, the indoor hall and the pool area: you can use them for the ceremony, aperitivo, dinner and party.",
+  },
+  {
+    question: "What if it rains?",
+    answer: "There is always an indoor plan B in the hall.",
+  },
+  {
+    question: "How late can the party go on?",
+    answer: `Until ${e.partyUntil.replace(":00", "")} am. In the evening the venue hosts only one event: it is all yours.`,
+  },
+  {
+    question: "Who takes care of the food?",
+    answer: "Our own kitchen: we build the menu together with you.",
+  },
+  {
+    question: "Music, flowers and suppliers?",
+    answer: "DJs and live music are welcome. We take care of floral arrangements and table setting, and we put you in touch with our network of partners: photographers, videographers, florists, fireworks and experience corners such as perfume, tattoo and the infinity bracelet.",
+  },
+  {
+    question: "When in the year can we get married here?",
+    answer: "All year round: in summer between the beach and the terrace, in winter in the indoor hall.",
+  },
+  {
+    question: "Is there parking for guests?",
+    answer: "Yes, parking is free for all guests.",
+  },
+  {
+    question: "How do we ask for a quote?",
+    answer: `Message us on WhatsApp or call ${eventPhoneNumber} with the date or period, number of guests and indicative budget: we will reply with a tailored proposal.`,
+  },
+];

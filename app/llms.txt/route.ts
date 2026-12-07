@@ -66,6 +66,9 @@ Società: ${legalEntity.name}, P.IVA ${legalEntity.vatNumber}.
 - [Home](${siteUrl}/en): beach club and seafood restaurant near Naples.
 - [Beach club](${siteUrl}/en/beach-club): beach, facilities and FAQ.
 - [Restaurant](${siteUrl}/en/restaurant): seafood lunch and FAQ.
+- [Pool](${siteUrl}/en/pool): children's pool and FAQ.
+- [Events](${siteUrl}/en/events): private parties, corporate events and FAQ.
+- [Weddings](${siteUrl}/en/wedding): receptions, civil and symbolic ceremonies, FAQ.
 - [Menu](${siteUrl}/en/menu): full menu in English with prices and allergens.
 - [Contact](${siteUrl}/en/contact): opening hours, phone numbers and directions.
 `;

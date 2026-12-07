@@ -4,6 +4,7 @@ import { FloatAfterHero } from "@/app/components/float-after-hero";
 import { PageMedia } from "@/app/components/page-media";
 import { SiteFooter } from "@/app/components/site-footer";
 import { GoogleReviews } from "@/app/components/google-reviews";
+import { Highlights } from "@/app/components/highlights";
 import { SiteHeader } from "@/app/components/site-header";
 import { businessSchema, jsonLd } from "@/app/lib/schema";
 import {
@@ -88,9 +89,9 @@ export default function Home() {
         />
         <div className="hero-shade" />
         <div className="hero-content shell">
-          <h1 id="hero-title" className="eyebrow light">Beach club e ristorante a Marina di Varcaturo</h1>
+          <h1 id="hero-title" className="eyebrow light">Lido, ristorante sul mare ed eventi a Marina di Varcaturo, vicino Napoli</h1>
           <p className="display-title">Tutto il mare<br /><em>in un giorno.</em></p>
-          <p className="hero-copy">Dal primo caffè all’aperitivo. Spiaggia, cucina, piscina e Ischia e Procida di fronte.</p>
+          <p className="hero-copy">Per famiglie, coppie e feste: dal primo caffè all’aperitivo, con spiaggia, cucina, piscina e Ischia e Procida di fronte.</p>
           {season.notice ? <p className="season-notice">{season.notice}</p> : null}
         </div>
         {season.summer ? (
@@ -107,6 +108,8 @@ export default function Home() {
           </div>
         )}
       </section>
+
+      <Highlights />
 
       <section className="manifesto shell section-space" aria-labelledby="manifesto-title">
         <div>

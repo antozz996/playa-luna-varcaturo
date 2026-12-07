@@ -3,6 +3,7 @@ import { FloatAfterHero } from "@/app/components/float-after-hero";
 import { PageMedia } from "@/app/components/page-media";
 import { SiteFooter } from "@/app/components/site-footer";
 import { GoogleReviews } from "@/app/components/google-reviews";
+import { Highlights } from "@/app/components/highlights";
 import { SiteHeader } from "@/app/components/site-header";
 import { languageAlternates, whatsappLinks } from "@/app/lib/i18n";
 import { businessSchema, jsonLd } from "@/app/lib/schema";
@@ -44,11 +45,11 @@ const experiences = [
   {
     number: "03",
     title: "Events",
-    text: "Parties, ceremonies and celebrations a few steps from the sand. Page in Italian.",
+    text: "Parties, ceremonies and celebrations a few steps from the sand.",
     image: "/images/playa-luna/events/home-card.webp",
     video: "/videos/home-experience-events.mp4",
-    href: "/eventi",
-    hrefLang: "it",
+    href: "/en/events",
+    hrefLang: undefined,
   },
 ] as const;
 
@@ -88,9 +89,9 @@ export default function HomeEn() {
         />
         <div className="hero-shade" />
         <div className="hero-content shell">
-          <h1 id="hero-title" className="eyebrow light">Beach club and restaurant in Marina di Varcaturo, near Naples</h1>
+          <h1 id="hero-title" className="eyebrow light">Beach club, seafood restaurant and events in Marina di Varcaturo, near Naples</h1>
           <p className="display-title">The whole sea<br /><em>in one day.</em></p>
-          <p className="hero-copy">From the first coffee to aperitivo. Beach, food, pool, with Ischia and Procida across the water.</p>
+          <p className="hero-copy">For families, couples and parties: from the first coffee to aperitivo, with beach, food, pool and Ischia and Procida across the water.</p>
           {season.notice ? <p className="season-notice">{season.notice}</p> : null}
         </div>
         {season.summer ? (
@@ -107,6 +108,8 @@ export default function HomeEn() {
           </div>
         )}
       </section>
+
+      <Highlights locale="en" />
 
       <section className="manifesto shell section-space" aria-labelledby="manifesto-title">
         <div>

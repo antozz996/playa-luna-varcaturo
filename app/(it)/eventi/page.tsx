@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { languageAlternates } from "@/app/lib/i18n";
 import Link from "next/link";
 import { PageMedia } from "@/app/components/page-media";
 import { SiteFooter } from "@/app/components/site-footer";
@@ -17,7 +18,7 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "/eventi" },
+  alternates: languageAlternates("it", "/eventi"),
   openGraph: pageOpenGraph({ path: "/eventi", title: `${title} | Playa Luna`, description, image: "/images/playa-luna/events/hero.webp" }),
 };
 

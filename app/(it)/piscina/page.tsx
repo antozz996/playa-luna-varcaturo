@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { languageAlternates } from "@/app/lib/i18n";
 import { ServicePage } from "@/app/components/service-page";
 import { poolFaqs } from "@/app/lib/faqs";
 import { beachPhoneNumber, hoursLabel, pageOpenGraph, poolFacts, poolWhatsapp, seasonState } from "@/app/lib/site";
@@ -13,7 +14,7 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "/piscina" },
+  alternates: languageAlternates("it", "/piscina"),
   openGraph: pageOpenGraph({ path: "/piscina", title: `${title} | Playa Luna`, description }),
 };
 

@@ -205,11 +205,11 @@ Già fatti o scelti in precedenza, quindi esclusi: codice fonte nei messaggi Wha
 - [ ] Nomi dei profili social uniformi; `alternateName` nel JSON-LD; aggiungere i nuovi profili a `sameAs` (PO-05, AI-04).
 - [ ] Bing Webmaster (import da Search Console); TXT `facebook-domain-verification` sul DNS (AN-08).
 - [ ] DMARC `p=none` → aggiungere `rua=`, poi quarantine e reject; verificare DKIM in cPanel (SI-09).
-- [ ] Key event GA4 per `department`, `generate_lead` per eventi e matrimoni; foglio mensile delle prenotazioni reali con codice fonte (AN-03).
+- [~] Key event GA4 per `department`, `generate_lead` per eventi e matrimoni; foglio mensile delle prenotazioni reali con codice fonte (AN-03). Guida pronta in `checksito/playaluna.it-2026-12-07/ga4-eventi-chiave.md`: le impostazioni in GA4 le fa l'utente; resta il foglio mensile.
 
 ## 5. Contenuti e crescita (mesi 2-3)
-- [ ] /en/events, /en/wedding, /en/pool con FAQ, JSON-LD, hreflang e voce in llms.txt; togliere le voci "IT" dal menu EN (ST-14).
-- [ ] Nuovo titolo della home (cosa, dove, per chi) e fascia con 4 differenziatori: un evento per sera, 250 ospiti, Ischia e Procida, ristorante tutto l'anno (CB-01, CB-02).
+- [x] /en/events, /en/wedding, /en/pool con FAQ, JSON-LD, hreflang e voce in llms.txt; togliere le voci "IT" dal menu EN (ST-14). Fatto il 7/12 con ServicePage, recensioni e test (48/48).
+- [x] Nuovo titolo della home (cosa, dove, per chi) e fascia con 4 differenziatori: un evento per sera, 250 ospiti, Ischia e Procida, ristorante tutto l'anno (CB-01, CB-02). Fatto il 7/12: H1 "Lido, ristorante sul mare ed eventi a Marina di Varcaturo, vicino Napoli", fascia `Highlights` IT/EN.
 - [ ] /chi-siamo con storia, titolari, chef e referente eventi; brochure matrimoni in PDF e FAQ su caparra, sopralluogo, degustazione e fornitori (CB-10, CR-07).
 - [ ] Pagine /eventi/diciottesimi, /eventi/comunioni-battesimi, /eventi/feste-aziendali; spiaggia, ristorante e piscina a 600-800 parole con link contestuali (SC-02, SC-04, SC-05).
 - [ ] /novita con un articolo al mese in stagione; `lastModified` reale nella sitemap e x-default (SC-06, ST-06).

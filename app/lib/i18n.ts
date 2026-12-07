@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import {
   beachWhatsapp,
+  poolWhatsapp,
   eventWhatsapp,
   restaurantWhatsapp,
   siteUrl,
@@ -16,6 +17,9 @@ export const pathPairs: Record<string, string> = {
   "/beach-club": "/en/beach-club",
   "/ristorante-sul-mare": "/en/restaurant",
   "/menu-ristorante": "/en/menu",
+  "/piscina": "/en/pool",
+  "/eventi": "/en/events",
+  "/wedding": "/en/wedding",
   "/contatti": "/en/contact",
   "/privacy": "/en/privacy",
   "/cookie": "/en/cookie",
@@ -45,10 +49,11 @@ function whatsapp(number: string, lines: string[]) {
 }
 
 /** WhatsApp links with pre-filled messages in the visitor's language. */
-export const whatsappLinks: Record<Locale, { beach: string; restaurant: string; events: string; wedding: string }> = {
-  it: { beach: beachWhatsapp, restaurant: restaurantWhatsapp, events: eventWhatsapp, wedding: weddingWhatsapp },
+export const whatsappLinks: Record<Locale, { beach: string; pool: string; restaurant: string; events: string; wedding: string }> = {
+  it: { beach: beachWhatsapp, pool: poolWhatsapp, restaurant: restaurantWhatsapp, events: eventWhatsapp, wedding: weddingWhatsapp },
   en: {
     beach: whatsapp("393271915427", ["Hi Playa Luna, I'd like to book at the beach.", "Date: ", "People: ", "Umbrella or sunbeds: "]),
+    pool: whatsapp("393271915427", ["Hi Playa Luna, I'd like information about the pool.", "Date: ", "Adults and children: "]),
     restaurant: whatsapp("393924053169", ["Hi Playa Luna, I'd like to book a table for lunch.", "Date: ", "Time: ", "People: "]),
     events: whatsapp("393505908393", ["Hi Playa Luna, I'd like information about an event.", "Type of event: ", "Date or period: ", "Guests: "]),
     wedding: whatsapp("393505908393", ["Hi Playa Luna, we are planning our wedding.", "Date or period: ", "Guests: ", "Indicative budget: "]),
@@ -123,9 +128,9 @@ export const ui = {
       { href: "/en/beach-club", label: "Beach club" },
       { href: "/en/restaurant", label: "Restaurant" },
       { href: "/en/menu", label: "Menu" },
-      { href: "/piscina", label: "Pool", note: "in Italian" },
-      { href: "/eventi", label: "Events", note: "in Italian" },
-      { href: "/wedding", label: "Weddings", note: "in Italian" },
+      { href: "/en/pool", label: "Pool" },
+      { href: "/en/events", label: "Events" },
+      { href: "/en/wedding", label: "Weddings" },
       { href: "/en/contact", label: "Contact" },
     ] as NavItem[],
     dialog: {
