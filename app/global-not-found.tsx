@@ -2,6 +2,7 @@
 // It bypasses every layout, so it imports the global styles and the site chrome itself.
 // No robots metadata here: Next.js already adds noindex to 404 responses.
 import "./globals.css";
+import { fontClasses } from "./lib/fonts";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter } from "./components/site-footer";
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function GlobalNotFound() {
   return (
-    <html lang="it">
+    <html lang="it" className={fontClasses}>
       <body>
         <a className="skip-link" href="#main">Vai al contenuto</a>
         <div className="legal-header"><SiteHeader /></div>

@@ -9,7 +9,8 @@ import { Faq } from "@/app/components/faq";
 import { KeyFacts } from "@/app/components/key-facts";
 import { weddingFaqs } from "@/app/lib/faqs";
 import { breadcrumbSchema, eventVenueSchema, jsonLd } from "@/app/lib/schema";
-import { eventFacts, pageOpenGraph, siteUrl, weddingWhatsapp } from "@/app/lib/site";
+import { FloatAfterHero } from "@/app/components/float-after-hero";
+import { eventFacts, pageOpenGraph, siteUrl, visitWhatsapp, weddingWhatsapp } from "@/app/lib/site";
 
 const weddingKeyFacts = [
   { label: "Invitati", value: `Fino a ${eventFacts.maxGuestsSeated} con cena seduta` },
@@ -149,15 +150,23 @@ export default function WeddingPage() {
           <p className="eyebrow">Cominciamo da voi</p>
           <h2>Immaginiamolo<br /><em>insieme.</em></h2>
           <p>Raccontateci la data, il numero di invitati e la sensazione che desiderate per il vostro ricevimento.</p>
-          <a className="pill-button light" href={weddingWhatsapp} target="_blank" rel="noreferrer" data-event="whatsapp_wedding_bottom">
-            Parliamo del vostro matrimonio <span aria-hidden="true">↗</span>
-          </a>
+          <div className="cta-pair">
+            <a className="pill-button light" href={weddingWhatsapp} target="_blank" rel="noreferrer" data-event="whatsapp_wedding_bottom">
+              Parliamo del vostro matrimonio <span aria-hidden="true">↗</span>
+            </a>
+            <a className="pill-button outline" href={visitWhatsapp} target="_blank" rel="noreferrer" data-event="whatsapp_wedding_visit">
+              Prenota un sopralluogo <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <p className="related-link"><Link className="text-link" href="/eventi">Feste, comunioni e diciottesimi: vedi gli eventi <span aria-hidden="true">→</span></Link></p>
         </div>
       </section>
 
       </main>
       <SiteFooter />
-      <a className="whatsapp-float" href={weddingWhatsapp} target="_blank" rel="noreferrer" data-event="whatsapp_wedding_float"><span aria-hidden="true">✦</span> WhatsApp</a>
+      <FloatAfterHero>
+        <a className="whatsapp-float" href={weddingWhatsapp} target="_blank" rel="noreferrer" data-event="whatsapp_wedding_float"><span aria-hidden="true">✦</span> WhatsApp</a>
+      </FloatAfterHero>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(schema)} />
     </div>
   );

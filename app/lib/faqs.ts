@@ -115,6 +115,10 @@ export const eventFaqs: FaqItem[] = [
     answer: `Fino a ${e.maxGuestsSeated} ospiti con cena seduta, tra spiaggia, terrazza con pergola sul mare, sala interna e area piscina.`,
   },
   {
+    question: "Organizzate feste anche a pranzo?",
+    answer: "Sì: comunioni, battesimi, cresime, compleanni e altre feste si possono fare a pranzo o la sera.",
+  },
+  {
     question: "Si possono organizzare eventi di sera?",
     answer: `Sì: la sera la struttura è riservata agli eventi privati, uno solo per sera, e la festa può durare fino all'${e.partyUntil.replace(":00", "")}.`,
   },
@@ -124,7 +128,7 @@ export const eventFaqs: FaqItem[] = [
   },
   {
     question: "Come si richiede un preventivo?",
-    answer: `Scriveteci su WhatsApp o chiamate il ${eventPhoneNumber} indicando data, numero di ospiti e tipo di occasione.`,
+    answer: `Scriveteci su WhatsApp o chiamate il ${eventPhoneNumber} indicando data, numero di ospiti e tipo di occasione. Se volete vedere la location, il sopralluogo si fa su appuntamento.`,
   },
   parking,
   accessibility,
@@ -169,7 +173,7 @@ export const weddingFaqs: FaqItem[] = [
   },
   {
     question: "Come si richiede un preventivo?",
-    answer: `Scriveteci su WhatsApp o chiamate il ${eventPhoneNumber} con data o periodo, numero di invitati e budget indicativo: vi rispondiamo con una proposta su misura.`,
+    answer: `Scriveteci su WhatsApp o chiamate il ${eventPhoneNumber} con data o periodo, numero di invitati e budget indicativo: vi rispondiamo con una proposta su misura. Il sopralluogo della location si fa su appuntamento.`,
   },
 ];
 
@@ -279,6 +283,10 @@ export const eventFaqsEn: FaqItem[] = [
     answer: `Up to ${e.maxGuestsSeated} guests for a seated dinner, across the beach, the pergola terrace by the sea, the indoor hall and the pool area.`,
   },
   {
+    question: "Do you host parties at lunchtime too?",
+    answer: "Yes: communions, christenings, confirmations, birthdays and other parties can be held at lunch or in the evening.",
+  },
+  {
     question: "Can events be held in the evening?",
     answer: `Yes: in the evening the venue is reserved for private events, only one per night, and the party can go on until ${e.partyUntil.replace(":00", "")} am.`,
   },
@@ -333,6 +341,6 @@ export const weddingFaqsEn: FaqItem[] = [
   },
   {
     question: "How do we ask for a quote?",
-    answer: `Message us on WhatsApp or call ${eventPhoneNumber} with the date or period, number of guests and indicative budget: we will reply with a tailored proposal.`,
+    answer: `Message us on WhatsApp or call ${eventPhoneNumber} with the date or period, number of guests and indicative budget: we will reply with a tailored proposal. Site visits are by appointment.`,
   },
 ];

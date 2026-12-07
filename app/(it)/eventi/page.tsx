@@ -9,7 +9,8 @@ import { GoogleReviews } from "@/app/components/google-reviews";
 import { KeyFacts } from "@/app/components/key-facts";
 import { eventFaqs } from "@/app/lib/faqs";
 import { breadcrumbSchema, eventVenueSchema, jsonLd } from "@/app/lib/schema";
-import { eventFacts, eventWhatsapp, pageOpenGraph, siteUrl } from "@/app/lib/site";
+import { FloatAfterHero } from "@/app/components/float-after-hero";
+import { eventFacts, eventWhatsapp, pageOpenGraph, siteUrl, visitWhatsapp } from "@/app/lib/site";
 
 const title = "Eventi e feste private sul mare a Varcaturo";
 const description =
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
 const eventTypes = [
   { number: "01", title: "Diciottesimi", text: "Musica, luci e una regia capace di trasformare una festa in un ricordo condiviso." },
   { number: "02", title: "Feste private", text: "Compleanni, lauree e ricorrenze costruite intorno al vostro modo di stare insieme." },
-  { number: "03", title: "Cerimonie", text: "Tavole curate, cucina e accoglienza in una cornice mediterranea, davanti al mare." },
+  { number: "03", title: "Comunioni, battesimi e cresime", text: "A pranzo o la sera: tavole curate, cucina e accoglienza in una cornice mediterranea, davanti al mare." },
   { number: "04", title: "Corporate", text: "Pranzi, cene e appuntamenti aziendali per gruppi fino a 250 persone, con menu su misura." },
 ];
 
@@ -90,7 +91,7 @@ export default function EventsPage() {
         facts={[
           { label: "Ospiti", value: `Fino a ${eventFacts.maxGuestsSeated} con cena seduta` },
           { label: "Spazi", value: eventFacts.spaces.join(" · ") },
-          { label: "Serata", value: `Fino all'1:00 · ${eventFacts.exclusive}` },
+          { label: "Quando", value: `${eventFacts.when}, la sera fino all'1:00 · ${eventFacts.exclusive}` },
           { label: "Se piove", value: eventFacts.rainPlan },
           { label: "Cucina e musica", value: `${eventFacts.catering} · ${eventFacts.music}` },
           { label: "Periodo e parcheggio", value: `${eventFacts.period} · ${eventFacts.parking}` },
@@ -142,14 +143,22 @@ export default function EventsPage() {
         <p className="eyebrow">Il prossimo evento</p>
         <h2>Partiamo dalla<br /><em>vostra idea.</em></h2>
         <p>Data, numero di ospiti, tipo di occasione e atmosfera desiderata: raccontateci da qui.</p>
-        <a className="pill-button" href={eventWhatsapp} target="_blank" rel="noreferrer" data-event="whatsapp_events_bottom">
-          Richiedi informazioni <span aria-hidden="true">↗</span>
-        </a>
+        <div className="cta-pair">
+          <a className="pill-button" href={eventWhatsapp} target="_blank" rel="noreferrer" data-event="whatsapp_events_bottom">
+            Richiedi informazioni <span aria-hidden="true">↗</span>
+          </a>
+          <a className="pill-button outline" href={visitWhatsapp} target="_blank" rel="noreferrer" data-event="whatsapp_events_visit">
+            Prenota un sopralluogo <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <p className="related-link"><Link className="text-link" href="/wedding">State organizzando un matrimonio? Scoprite il wedding <span aria-hidden="true">→</span></Link></p>
       </section>
 
       </main>
       <SiteFooter />
-      <a className="whatsapp-float" href={eventWhatsapp} target="_blank" rel="noreferrer" data-event="whatsapp_events_float"><span aria-hidden="true">✦</span> WhatsApp</a>
+      <FloatAfterHero>
+        <a className="whatsapp-float" href={eventWhatsapp} target="_blank" rel="noreferrer" data-event="whatsapp_events_float"><span aria-hidden="true">✦</span> WhatsApp</a>
+      </FloatAfterHero>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(schema)} />
     </div>
   );

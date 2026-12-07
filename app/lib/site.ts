@@ -61,7 +61,13 @@ export const weddingWhatsapp = whatsapp("393505908393", [
   "Ciao Playa Luna, stiamo organizzando il nostro matrimonio.",
   "Data o periodo: ",
   "Invitati: ",
-  "Budget indicativo: ",
+  "Budget indicativo (facoltativo): ",
+]);
+/** Site visit by appointment (weddings and events). */
+export const visitWhatsapp = whatsapp("393505908393", [
+  "Ciao Playa Luna, vorremmo visitare la location su appuntamento.",
+  "Occasione (matrimonio, festa…): ",
+  "Giorno e orario preferiti: ",
 ]);
 
 export const mapsUrl =
@@ -144,6 +150,9 @@ export const eventFacts = {
   spaces: ["Spiaggia", "Terrazza con pergola sul mare", "Sala interna", "Area piscina"],
   ceremony: "Rito civile e simbolico in struttura",
   partyUntil: "01:00",
+  /** Parties (communions, christenings, confirmations…) at lunch or in the evening. */
+  when: "A pranzo o la sera",
+  visit: "Sopralluogo su appuntamento",
   rainPlan: "Piano B al coperto nella sala interna",
   catering: "Cucina interna, menu costruiti con voi",
   exclusive: "Un solo evento per sera: la location è tutta vostra",

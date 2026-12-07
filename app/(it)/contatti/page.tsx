@@ -9,16 +9,20 @@ import { contactFaqs } from "@/app/lib/faqs";
 import { breadcrumbSchema, businessSchema, jsonLd } from "@/app/lib/schema";
 import {
   address,
+  beachPhoneHref,
   beachPhoneNumber,
   beachWhatsapp,
+  eventPhoneHref,
   eventPhoneNumber,
   eventWhatsapp,
   hoursLabel,
   mapsUrl,
   openingHours,
   pageOpenGraph,
+  restaurantPhoneHref,
   restaurantPhoneNumber,
   restaurantWhatsapp,
+  seasonState,
   siteUrl,
 } from "@/app/lib/site";
 
@@ -37,6 +41,13 @@ export const metadata: Metadata = {
 };
 
 export default function ContactsPage() {
+  const h = openingHours;
+  const summer = { label: h.barSummer.label, opens: h.barSummer.opens, closes: h.barSummer.closes, months: h.barSummer.months };
+  const winter = { label: h.barWinter.label, opens: h.barWinter.opens, closes: h.barWinter.closes, months: h.barWinter.months };
+  const beach = { label: h.beachSeason.label, opens: h.beachSeason.opens, closes: h.beachSeason.closes, months: h.beachSeason.months };
+  const lunch = { label: h.restaurant.label, opens: h.restaurant.opens, closes: h.restaurant.closes, months: h.restaurant.months };
+  // Current season first.
+  const hours = seasonState().lidoOpen ? [beach, summer, lunch, winter] : [lunch, winter, beach, summer];
   return (
     <div className="page-shell">
       <SiteHeader path="/contatti" />
@@ -55,15 +66,20 @@ export default function ContactsPage() {
         <a href={restaurantWhatsapp} target="_blank" rel="noreferrer" data-event="whatsapp_restaurant"><span>02</span><h2>Ristorante</h2><p>{restaurantPhoneNumber} · Prenota un tavolo su WhatsApp o chiamaci.</p><b>Apri WhatsApp <span aria-hidden="true">↗</span></b></a>
         <a href={eventWhatsapp} target="_blank" rel="noreferrer" data-event="whatsapp_events"><span>03</span><h2>Eventi</h2><p>{eventPhoneNumber} · Raccontaci che tipo di occasione vuoi organizzare.</p><b>Richiedi informazioni <span aria-hidden="true">↗</span></b></a>
         <a href={mapsUrl} target="_blank" rel="noreferrer" data-event="directions_click"><span>04</span><h2>Come arrivare</h2><p>{address.streetAddress} · {address.postalCode} {address.locality} ({address.region}), {address.area}.</p><b>Apri la mappa <span aria-hidden="true">↗</span></b></a>
+        <p className="contact-card-actions" style={{ gridColumn: "1 / -1" }}>
+          <span>Preferisci chiamare?</span>
+          <a href={beachPhoneHref} data-event="phone_beach">Spiaggia · {beachPhoneNumber}</a>
+          <a href={restaurantPhoneHref} data-event="phone_restaurant">Ristorante · {restaurantPhoneNumber}</a>
+          <a href={eventPhoneHref} data-event="phone_events">Eventi · {eventPhoneNumber}</a>
+        </p>
       </section>
       <section className="contact-hours shell" aria-labelledby="hours-title">
         <p className="eyebrow">Tutti i giorni</p>
         <h2 id="hours-title">Orari di <em>apertura.</em></h2>
         <dl>
-          <div><dt>{openingHours.barSummer.label}</dt><dd>{openingHours.barSummer.opens} – {openingHours.barSummer.closes}<span>{openingHours.barSummer.months}</span></dd></div>
-          <div><dt>{openingHours.barWinter.label}</dt><dd>{openingHours.barWinter.opens} – {openingHours.barWinter.closes}<span>{openingHours.barWinter.months}</span></dd></div>
-          <div><dt>{openingHours.beachSeason.label}</dt><dd>{openingHours.beachSeason.opens} – {openingHours.beachSeason.closes}<span>{openingHours.beachSeason.months}</span></dd></div>
-          <div><dt>{openingHours.restaurant.label}</dt><dd>{openingHours.restaurant.opens} – {openingHours.restaurant.closes}<span>{openingHours.restaurant.months}</span></dd></div>
+          {hours.map((row) => (
+            <div key={row.label}><dt>{row.label}</dt><dd>{row.opens} – {row.closes}<span>{row.months}</span></dd></div>
+          ))}
         </dl>
         <p>{openingHours.evening}</p>
         <p><a className="text-link" href={googleReviews.writeUrl} target="_blank" rel="noreferrer" data-event="google_review_write">Sei stato da noi? Lascia una recensione su Google <span aria-hidden="true">↗</span></a></p>

@@ -77,7 +77,7 @@ export default function HomeEn() {
 
       <section className="hero" id="top" aria-labelledby="hero-title">
         <PageMedia
-          video="/videos/home-hero.mp4"
+          video="/videos/home-hero-v2.mp4"
           src={HERO_IMAGE}
           alt="The beach at Playa Luna with the sea and Ischia and Procida on the horizon"
           sizes="100vw"
@@ -227,7 +227,11 @@ export default function HomeEn() {
           <p className="eyebrow light">Pool · Playa Luna</p>
           <h2 id="pool-title">A dip<br /><em>into summer.</em></h2>
           <p>Playa Luna’s outdoor pool completes your day at the sea: a space for children to have fun and for the whole family to relax, from May to September. Separate entrance from the beach.</p>
-          <a className="text-link light-link" href={wa.beach} target="_blank" rel="noreferrer" data-event="whatsapp_pool">Check availability <span aria-hidden="true">→</span></a>
+          {season.summer ? (
+            <a className="text-link light-link" href={wa.pool} target="_blank" rel="noreferrer" data-event="whatsapp_pool">Check availability <span aria-hidden="true">→</span></a>
+          ) : (
+            <a className="text-link light-link" href="/en/pool">Reopens in May · About the pool <span aria-hidden="true">→</span></a>
+          )}
         </div>
       </section>
 
@@ -245,9 +249,9 @@ export default function HomeEn() {
             <PageMedia video="/videos/playa-luna/pvt-playa.mp4" alt="Elegant setting for an event at Playa Luna" sizes="(max-width: 800px) 100vw, 52vw" fill locale="en" />
           </figure>
           <div className="event-types" role="group" aria-label="Types of events">
-            <div><span>01</span><h3>Private party</h3><p>Birthdays, graduations and tailor-made parties.</p></div>
-            <div><span>02</span><h3>Wedding</h3><p>Receptions and vows a few steps from the sea.</p></div>
-            <div><span>03</span><h3>Corporate</h3><p>Lunches, meetings and company events.</p></div>
+            <a href="/en/events" data-event="events_page_click"><span>01</span><h3>Private party</h3><p>Birthdays, graduations, communions and tailor-made parties.</p></a>
+            <a href="/en/wedding" data-event="wedding_page_click"><span>02</span><h3>Wedding</h3><p>Receptions and vows a few steps from the sea.</p></a>
+            <a href="/en/events" data-event="events_page_click"><span>03</span><h3>Corporate</h3><p>Lunches, meetings and company events.</p></a>
           </div>
         </div>
       </section>
@@ -259,8 +263,17 @@ export default function HomeEn() {
         <div className="final-cta-shade" />
         <div className="final-cta-content">
           <p className="eyebrow light">Your day starts here</p>
-          <h2 id="final-title">See you<br /><em>by the sea?</em></h2>
-          <a className="pill-button linen" href={wa.beach} target="_blank" rel="noreferrer" data-event="whatsapp_beach">Book on WhatsApp <span aria-hidden="true">↗</span></a>
+          {season.summer ? (
+            <>
+              <h2 id="final-title">See you<br /><em>by the sea?</em></h2>
+              <a className="pill-button linen" href={wa.beach} target="_blank" rel="noreferrer" data-event="whatsapp_beach">Book on WhatsApp <span aria-hidden="true">↗</span></a>
+            </>
+          ) : (
+            <>
+              <h2 id="final-title">Lunch<br /><em>by the sea?</em></h2>
+              <a className="pill-button linen" href={wa.restaurant} target="_blank" rel="noreferrer" data-event="whatsapp_restaurant">Book a table <span aria-hidden="true">↗</span></a>
+            </>
+          )}
         </div>
       </section>
       </main>

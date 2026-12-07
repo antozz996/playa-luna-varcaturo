@@ -9,13 +9,17 @@ import { languageAlternates, whatsappLinks } from "@/app/lib/i18n";
 import { breadcrumbSchema, businessSchema, jsonLd } from "@/app/lib/schema";
 import {
   address,
+  beachPhoneHref,
   beachPhoneNumber,
+  eventPhoneHref,
   eventPhoneNumber,
   hoursLabel,
   mapsUrl,
   openingHours,
   pageOpenGraph,
+  restaurantPhoneHref,
   restaurantPhoneNumber,
+  seasonState,
   siteUrl,
 } from "@/app/lib/site";
 
@@ -34,15 +38,15 @@ export const metadata: Metadata = {
 };
 
 const h = openingHours;
-const hours = [
-  { label: "Bar (summer)", opens: h.barSummer.opens, closes: h.barSummer.closes, months: "May – September" },
-  { label: "Bar (winter)", opens: h.barWinter.opens, closes: h.barWinter.closes, months: "October – April" },
-  { label: "Beach", opens: h.beachSeason.opens, closes: h.beachSeason.closes, months: "May – September" },
-  { label: "Restaurant (lunch)", opens: h.restaurant.opens, closes: h.restaurant.closes, months: "All year round" },
-];
+const barSummer = { label: "Bar (summer)", opens: h.barSummer.opens, closes: h.barSummer.closes, months: "May – September" };
+const barWinter = { label: "Bar (winter)", opens: h.barWinter.opens, closes: h.barWinter.closes, months: "October – April" };
+const beach = { label: "Beach", opens: h.beachSeason.opens, closes: h.beachSeason.closes, months: "May – September" };
+const lunch = { label: "Restaurant (lunch)", opens: h.restaurant.opens, closes: h.restaurant.closes, months: "All year round" };
 
 export default function ContactPageEn() {
   const wa = whatsappLinks.en;
+  // Current season first.
+  const hours = seasonState().lidoOpen ? [beach, barSummer, lunch, barWinter] : [lunch, barWinter, beach, barSummer];
   return (
     <div className="page-shell">
       <SiteHeader locale="en" path="/en/contact" />
@@ -61,6 +65,12 @@ export default function ContactPageEn() {
         <a href={wa.restaurant} target="_blank" rel="noreferrer" data-event="whatsapp_restaurant"><span>02</span><h2>Restaurant</h2><p>{restaurantPhoneNumber} · Book a table on WhatsApp or give us a call.</p><b>Open WhatsApp <span aria-hidden="true">↗</span></b></a>
         <a href={wa.events} target="_blank" rel="noreferrer" data-event="whatsapp_events"><span>03</span><h2>Events</h2><p>{eventPhoneNumber} · Tell us what kind of occasion you are planning.</p><b>Ask for information <span aria-hidden="true">↗</span></b></a>
         <a href={mapsUrl} target="_blank" rel="noreferrer" data-event="directions_click"><span>04</span><h2>Getting here</h2><p>{address.streetAddress} · {address.postalCode} {address.locality} ({address.region}), {address.area}, Italy.</p><b>Open the map <span aria-hidden="true">↗</span></b></a>
+        <p className="contact-card-actions" style={{ gridColumn: "1 / -1" }}>
+          <span>Prefer to call?</span>
+          <a href={beachPhoneHref} data-event="phone_beach">Beach · {beachPhoneNumber}</a>
+          <a href={restaurantPhoneHref} data-event="phone_restaurant">Restaurant · {restaurantPhoneNumber}</a>
+          <a href={eventPhoneHref} data-event="phone_events">Events · {eventPhoneNumber}</a>
+        </p>
       </section>
       <section className="contact-hours shell" aria-labelledby="hours-title">
         <p className="eyebrow">Every day</p>

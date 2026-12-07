@@ -5,6 +5,7 @@ import { SiteHeader } from "./site-header";
 import type { FaqItem } from "../lib/faqs";
 import { breadcrumbSchema, departmentSchema, jsonLd } from "../lib/schema";
 import { Faq } from "./faq";
+import { FloatAfterHero } from "./float-after-hero";
 import { GoogleReviews } from "./google-reviews";
 import type { ReviewKey } from "../lib/reviews";
 import { KeyFacts, type KeyFact } from "./key-facts";
@@ -42,6 +43,8 @@ type ServicePageProps = {
   notice?: string;
   /** Optional second contact next to the main CTA (e.g. a phone call). */
   secondaryCta?: { href: string; label: string; event: string };
+  /** Text link to a related page (e.g. Events <-> Weddings). */
+  related?: { href: string; label: string };
   /** "Info rapide" block shown right after the hero. */
   facts?: KeyFact[];
   /** Two-line headings (second line in italics) for the info and closing CTA sections. */
@@ -77,6 +80,7 @@ export function ServicePage({
   reviews,
   notice,
   secondaryCta,
+  related,
   facts,
   infoHeading = ["Quello che", "trovi qui."],
   ctaHeading = ["Organizza la tua", "giornata sul mare."],
@@ -131,7 +135,7 @@ export function ServicePage({
           </nav>
           <h1 id="service-title" className="eyebrow light">{heading}</h1>
           <p className="display-title">{title}<br /><em>{emphasis}</em></p>
-          <p>{intro}</p>
+          <p className="service-hero-lead">{intro}</p>
           {notice ? <p className="season-notice">{notice}</p> : null}
         </div>
       </section>
@@ -143,21 +147,31 @@ export function ServicePage({
           <p className="eyebrow">{t.info}</p>
           <h2>{infoHeading[0]}{" "}<br /><em>{infoHeading[1]}</em></h2>
           <p>{body}</p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-          <a className="pill-button dark" href={ctaHref} {...ctaTarget} data-event={ctaEvent}>
-            {ctaLabel} <span aria-hidden="true">↗</span>
-          </a>
+          <div className="cta-pair service-ctas">
+            <a className="pill-button dark" href={ctaHref} {...ctaTarget} data-event={ctaEvent}>
+              {ctaLabel} <span aria-hidden="true">↗</span>
+            </a>
             {secondaryCta ? (
-              <a className="pill-button dark" href={secondaryCta.href} data-event={secondaryCta.event}>
+              <a
+                className="pill-button outline"
+                href={secondaryCta.href}
+                {...(secondaryCta.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
+                data-event={secondaryCta.event}
+              >
                 {secondaryCta.label}
               </a>
             ) : null}
             {menuHref ? (
-              <Link className="pill-button dark" href={menuHref} data-event="menu_view">
+              <Link className="pill-button outline" href={menuHref} data-event="menu_view">
                 {t.seeMenu} <span aria-hidden="true">→</span>
               </Link>
             ) : null}
           </div>
+          {related ? (
+            <p className="related-link">
+              <Link className="text-link" href={related.href}>{related.label} <span aria-hidden="true">→</span></Link>
+            </p>
+          ) : null}
         </div>
 
         <div className="service-facts" role="group" aria-label={`${t.featuresOf} ${eyebrow}`}>
@@ -196,9 +210,11 @@ export function ServicePage({
       </main>
 
       <SiteFooter locale={locale} />
-      <a className="whatsapp-float" href={ctaHref} {...ctaTarget} data-event={ctaEvent}>
-        <span aria-hidden="true">✦</span> {floatLabel}
-      </a>
+      <FloatAfterHero>
+        <a className="whatsapp-float" href={ctaHref} {...ctaTarget} data-event={`${ctaEvent}_float`}>
+          <span aria-hidden="true">✦</span> {floatLabel}
+        </a>
+      </FloatAfterHero>
     </div>
   );
 }

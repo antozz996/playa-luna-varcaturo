@@ -2,18 +2,26 @@
 
 import { useId, useRef } from "react";
 import { ui, whatsappLinks, type Locale } from "../lib/i18n";
-import { restaurantPhoneHref } from "../lib/site";
+import { eventPhoneHref, restaurantPhoneHref, seasonState } from "../lib/site";
 import styles from "./booking-department-dialog.module.css";
 
 function departmentsFor(locale: Locale) {
   const t = ui[locale].dialog;
   const wa = whatsappLinks[locale];
-  return [
+  const beach = [
     { name: t.beach, action: "WhatsApp", href: wa.beach, event: "whatsapp_beach_dialog", external: true },
+  ];
+  const pool = [{ name: t.pool, action: "WhatsApp", href: wa.pool, event: "whatsapp_pool_dialog", external: true }];
+  const restaurant = [
     { name: t.restaurant, action: "WhatsApp", href: wa.restaurant, event: "whatsapp_restaurant_dialog", external: true },
     { name: t.restaurant, action: t.call, href: restaurantPhoneHref, event: "phone_restaurant_dialog", external: false },
-    { name: t.events, action: "WhatsApp", href: wa.events, event: "whatsapp_events_dialog", external: true },
   ];
+  const events = [
+    { name: t.events, action: "WhatsApp", href: wa.events, event: "whatsapp_events_dialog", external: true },
+    { name: t.events, action: t.call, href: eventPhoneHref, event: "phone_events_dialog", external: false },
+  ];
+  // In season the beach comes first; off season the restaurant (the beach stays, for next summer).
+  return seasonState().summer ? [...beach, ...pool, ...restaurant, ...events] : [...restaurant, ...events, ...beach];
 }
 
 export function BookingDepartmentDialog({ mobile = false, locale = "it" }: { mobile?: boolean; locale?: Locale }) {

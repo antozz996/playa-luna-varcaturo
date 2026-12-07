@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ServicePage } from "@/app/components/service-page";
 import { eventFaqsEn } from "@/app/lib/faqs";
 import { languageAlternates, whatsappLinks } from "@/app/lib/i18n";
-import { eventFacts, eventPhoneHref, eventPhoneNumber, pageOpenGraph } from "@/app/lib/site";
+import { eventFacts, eventPhoneNumber, pageOpenGraph } from "@/app/lib/site";
 
 const title = "Private events and parties by the sea near Naples";
 const description =
@@ -23,7 +23,7 @@ export default function EventsPageEn() {
       facts={[
         { label: "Guests", value: `Up to ${eventFacts.maxGuestsSeated} for a seated dinner` },
         { label: "Spaces", value: "Beach · Pergola terrace by the sea · Indoor hall · Pool area" },
-        { label: "Evening", value: "Until 1 am · One event per night: the venue is all yours" },
+        { label: "When", value: "At lunch or in the evening, until 1 am · One event per night: the venue is all yours" },
         { label: "If it rains", value: "Indoor plan B in the hall" },
         { label: "Food and music", value: "Our own kitchen, menus built with you · DJ and live music" },
         { label: "Period and parking", value: "All year round · Free parking for guests" },
@@ -42,7 +42,7 @@ export default function EventsPageEn() {
       detailAlt="Guests during an event at Playa Luna"
       features={[
         "18th birthdays, birthdays and graduations",
-        "Ceremonies: christenings, communions, confirmations",
+        "Communions, christenings and confirmations, at lunch or in the evening",
         "Corporate lunches, dinners and meetings",
         "Styling, DJ, photographers and partners on request",
       ]}
@@ -52,7 +52,8 @@ export default function EventsPageEn() {
       floatLabel="WhatsApp"
       ctaHref={whatsappLinks.en.events}
       ctaEvent="whatsapp_events"
-      secondaryCta={{ href: eventPhoneHref, label: `Call ${eventPhoneNumber}`, event: "phone_events" }}
+      secondaryCta={{ href: whatsappLinks.en.visit, label: "Book a site visit", event: "whatsapp_events_visit" }}
+      related={{ href: "/en/wedding", label: "Planning a wedding? See weddings" }}
       telephone={eventPhoneNumber}
       schemaType="EventVenue"
       schemaExtra={{ maximumAttendeeCapacity: eventFacts.maxGuestsSeated }}

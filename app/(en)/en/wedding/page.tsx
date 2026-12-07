@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ServicePage } from "@/app/components/service-page";
 import { weddingFaqsEn } from "@/app/lib/faqs";
 import { languageAlternates, whatsappLinks } from "@/app/lib/i18n";
-import { eventFacts, eventPhoneHref, eventPhoneNumber, pageOpenGraph } from "@/app/lib/site";
+import { eventFacts, eventPhoneNumber, pageOpenGraph } from "@/app/lib/site";
 
 const title = "Beach wedding venue near Naples";
 const description =
@@ -54,7 +54,8 @@ export default function WeddingPageEn() {
       floatLabel="WhatsApp"
       ctaHref={whatsappLinks.en.wedding}
       ctaEvent="whatsapp_wedding"
-      secondaryCta={{ href: eventPhoneHref, label: `Call ${eventPhoneNumber}`, event: "phone_events" }}
+      secondaryCta={{ href: whatsappLinks.en.visit, label: "Book a site visit", event: "whatsapp_wedding_visit" }}
+      related={{ href: "/en/events", label: "Parties, communions and 18th birthdays: see events" }}
       telephone={eventPhoneNumber}
       schemaType="EventVenue"
       schemaExtra={{ maximumAttendeeCapacity: eventFacts.maxGuestsSeated }}

@@ -67,7 +67,7 @@
 .section h3 {
   padding-bottom: 12px;
   border-bottom: 1px solid var(--ink);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--pl-serif);
   font-size: 28px;
   font-weight: 400;
   letter-spacing: -0.02em;
@@ -96,7 +96,7 @@
 }
 .price {
   flex: 0 0 auto;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--pl-serif);
   font-size: 17px;
   white-space: nowrap;
 }

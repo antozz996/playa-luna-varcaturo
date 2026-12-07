@@ -58,7 +58,7 @@
   background: transparent;
   color: #27251f;
   cursor: pointer;
-  font-family: Arial, sans-serif;
+  font-family: var(--pl-sans);
   font-size: 23px;
   line-height: 1;
   place-items: center;
@@ -72,7 +72,7 @@
 
 .title {
   margin: 27px 0 9px;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--pl-serif);
   font-size: clamp(30px, 5vw, 39px);
   font-weight: 400;
   letter-spacing: -0.044em;
@@ -113,10 +113,10 @@
 }
 
 .optionName {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--pl-serif);
   font-size: 25px;
   font-weight: 400;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.01em;
   line-height: 1.2;
 }
 
@@ -147,7 +147,7 @@
   background: transparent;
   color: #27251f;
   cursor: pointer;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--pl-serif);
   font-size: 20px;
   align-items: center;
   justify-content: space-between;

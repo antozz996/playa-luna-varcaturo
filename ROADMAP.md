@@ -226,3 +226,12 @@ Restano aperti:
 - **Video** (deciso 7/12, via di mezzo): 7 video desktop ricodificati a circa 900 kbps (H.264 two-pass, stessa risoluzione), da 2,4-3,8 MB a 1,6-1,7 MB. Stessi nomi: i browser li tenevano in cache al massimo 7 giorni.
 - **Newsletter**: privacy IT/EN già allineate in locale; double opt-in e popup dopo il banner da verificare dopo il deploy.
 - **Clarity**: impostare il masking "Strict" nel pannello (azione tua).
+
+## Design review 7 dicembre 2026
+Report in `checksito/playaluna.it-2026-12-07/design-review/` (design 6/10, UX 7/10). Applicato il 7/12:
+- [x] Bug CSS: intro della hero (`service-hero-lead`), pulsanti allineati (`cta-pair`), breadcrumb centrata, titoli e pulsanti su mobile, `text-wrap: balance`, info rapide a 3-4 colonne, recensioni allineate.
+- [x] Stagione: CTA finale e link piscina in home d'inverno, dialog Prenota con il ristorante per primo (più piscina d'estate e Chiama per gli eventi), orari di Contatti per stagione e numeri chiamabili.
+- [x] Menu: invito finale a prenotare, pulsante flottante, un solo link al PDF.
+- [x] Eventi/wedding: feste a pranzo o la sera, scheda Comunioni battesimi e cresime, pulsante Prenota un sopralluogo, link incrociati, tipologie cliccabili in home. Flottante nascosto finché la hero è visibile.
+- [x] Font Fraunces + Manrope con next/font; video hero originale a qualità piena (`home-hero-v2`, sorgente 720×1280: per un video nitido su desktop serve un girato orizzontale).
+- [ ] Non scelti: togliere il video con la scritta impressa (`pvt-playa.mp4`, `home-pool-detail.mp4`); foto di coppie per il wedding; pagine EN events/wedding con layout editoriale.

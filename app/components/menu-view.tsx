@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FloatAfterHero } from "./float-after-hero";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
 import { whatsappLinks, type Locale } from "../lib/i18n";
@@ -35,8 +36,12 @@ const copy = {
         <a href={restaurantPhoneHref} data-event="phone_restaurant_menu">{restaurantPhoneNumber}</a>.
       </>
     ),
-    openPdf: "Apri il PDF",
-    downloadPdf: "Scarica il menu",
+    openPdf: "Menu in PDF",
+    ctaTitle: ["Ti teniamo", "un tavolo?"],
+    ctaText: `Pranzo tutti i giorni dalle ${openingHours.restaurant.opens} alle ${openingHours.restaurant.closes}, tutto l'anno.`,
+    ctaWhatsapp: "Prenota su WhatsApp",
+    ctaCall: `Chiama ${restaurantPhoneNumber}`,
+    float: "Prenota un tavolo",
     sectionsNav: "Sezioni del menu",
     kitchen: "Cucina",
     drinks: "Vini, bollicine e drink",
@@ -63,8 +68,12 @@ const copy = {
         <a href={restaurantPhoneHref} data-event="phone_restaurant_menu">{restaurantPhoneNumber}</a>.
       </>
     ),
-    openPdf: "Open the PDF (Italian)",
-    downloadPdf: "Download the menu (Italian)",
+    openPdf: "Menu PDF (Italian)",
+    ctaTitle: ["Shall we save you", "a table?"],
+    ctaText: `Lunch every day from ${openingHours.restaurant.opens} to ${openingHours.restaurant.closes}, all year round.`,
+    ctaWhatsapp: "Book on WhatsApp",
+    ctaCall: `Call ${restaurantPhoneNumber}`,
+    float: "Book a table",
     sectionsNav: "Menu sections",
     kitchen: "Food",
     drinks: "Wines, sparkling wines and drinks",
@@ -113,7 +122,7 @@ export function MenuView({ locale }: { locale: Locale }) {
           <li key={item.name}>
             <span className={styles.name}>
               {item.name}
-              {item.frozen ? <span aria-label={c.frozen}>*</span> : null}
+              {item.frozen ? <><span aria-hidden="true">*</span><span className="sr-only">{c.frozen}</span></> : null}
               {item.allergens?.length ? (
                 <small className={styles.allergens}>
                   {`${c.allergensLabel}: ${item.allergens.map((n) => c.allergens[n]).join(", ")}`}
@@ -140,14 +149,11 @@ export function MenuView({ locale }: { locale: Locale }) {
           <h1 id="menu-title" className="eyebrow">{c.heading}</h1>
           <p className={`display-title ${styles.title}`}>{c.title[0]} <em>{c.title[1]}</em></p>
           <p className={styles.lead}>{c.lead(whatsappLinks[locale].restaurant)}</p>
-          <div className={styles.actions}>
-            <a className="pill-button dark" href={menuPdf} target="_blank" rel="noopener noreferrer" data-event="menu_pdf_open" hrefLang="it">
+          <p className={styles.actions}>
+            <a className="text-link" href={menuPdf} target="_blank" rel="noopener noreferrer" data-event="menu_pdf_open" hrefLang="it">
               {c.openPdf} <span aria-hidden="true">↗</span>
             </a>
-            <a className="pill-button dark" href={menuPdf} download data-event="menu_pdf_download" hrefLang="it">
-              {c.downloadPdf} <span aria-hidden="true">↓</span>
-            </a>
-          </div>
+          </p>
 
           <nav className={styles.index} aria-label={c.sectionsNav}>
             {all.map((section) => (
@@ -171,10 +177,26 @@ export function MenuView({ locale }: { locale: Locale }) {
               {c.notes.map((note) => <li key={note}>{note}</li>)}
             </ul>
           </aside>
+
+          <section className="menu-cta" aria-labelledby="menu-cta-title">
+            <h2 id="menu-cta-title">{c.ctaTitle[0]} <em>{c.ctaTitle[1]}</em></h2>
+            <p>{c.ctaText}</p>
+            <div className="cta-pair">
+              <a className="pill-button dark" href={whatsappLinks[locale].restaurant} target="_blank" rel="noreferrer" data-event="whatsapp_restaurant_menu">
+                {c.ctaWhatsapp} <span aria-hidden="true">↗</span>
+              </a>
+              <a className="pill-button outline" href={restaurantPhoneHref} data-event="phone_restaurant_menu">{c.ctaCall}</a>
+            </div>
+          </section>
         </div>
       </section>
       </main>
       <SiteFooter locale={locale} />
+      <FloatAfterHero>
+        <a className="whatsapp-float" href={whatsappLinks[locale].restaurant} target="_blank" rel="noreferrer" data-event="whatsapp_restaurant_float">
+          <span aria-hidden="true">✦</span> {c.float}
+        </a>
+      </FloatAfterHero>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLd([

@@ -6,6 +6,7 @@ import {
   eventWhatsapp,
   restaurantWhatsapp,
   siteUrl,
+  visitWhatsapp,
   weddingWhatsapp,
 } from "./site";
 
@@ -49,14 +50,15 @@ function whatsapp(number: string, lines: string[]) {
 }
 
 /** WhatsApp links with pre-filled messages in the visitor's language. */
-export const whatsappLinks: Record<Locale, { beach: string; pool: string; restaurant: string; events: string; wedding: string }> = {
-  it: { beach: beachWhatsapp, pool: poolWhatsapp, restaurant: restaurantWhatsapp, events: eventWhatsapp, wedding: weddingWhatsapp },
+export const whatsappLinks: Record<Locale, { beach: string; pool: string; restaurant: string; events: string; wedding: string; visit: string }> = {
+  it: { beach: beachWhatsapp, pool: poolWhatsapp, restaurant: restaurantWhatsapp, events: eventWhatsapp, wedding: weddingWhatsapp, visit: visitWhatsapp },
   en: {
     beach: whatsapp("393271915427", ["Hi Playa Luna, I'd like to book at the beach.", "Date: ", "People: ", "Umbrella or sunbeds: "]),
     pool: whatsapp("393271915427", ["Hi Playa Luna, I'd like information about the pool.", "Date: ", "Adults and children: "]),
     restaurant: whatsapp("393924053169", ["Hi Playa Luna, I'd like to book a table for lunch.", "Date: ", "Time: ", "People: "]),
     events: whatsapp("393505908393", ["Hi Playa Luna, I'd like information about an event.", "Type of event: ", "Date or period: ", "Guests: "]),
-    wedding: whatsapp("393505908393", ["Hi Playa Luna, we are planning our wedding.", "Date or period: ", "Guests: ", "Indicative budget: "]),
+    wedding: whatsapp("393505908393", ["Hi Playa Luna, we are planning our wedding.", "Date or period: ", "Guests: ", "Indicative budget (optional): "]),
+    visit: whatsapp("393505908393", ["Hi Playa Luna, we would like to visit the venue by appointment.", "Occasion (wedding, party…): ", "Preferred day and time: "]),
   },
 };
 
@@ -87,6 +89,7 @@ export const ui = {
       title: "Cosa vuoi prenotare?",
       intro: "Scegli il reparto da contattare.",
       beach: "Spiaggia",
+      pool: "Piscina",
       restaurant: "Ristorante",
       events: "Eventi e matrimoni",
       call: "Chiama",
@@ -139,6 +142,7 @@ export const ui = {
       title: "What would you like to book?",
       intro: "Choose who to contact.",
       beach: "Beach",
+      pool: "Pool",
       restaurant: "Restaurant",
       events: "Events and weddings",
       call: "Call",

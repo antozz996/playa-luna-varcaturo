@@ -78,7 +78,7 @@ export default function Home() {
 
       <section className="hero" id="top" aria-labelledby="hero-title">
         <PageMedia
-          video="/videos/home-hero.mp4"
+          video="/videos/home-hero-v2.mp4"
           src={HERO_IMAGE}
           alt="La spiaggia di Playa Luna con il mare e Ischia e Procida all'orizzonte"
           sizes="100vw"
@@ -226,7 +226,11 @@ export default function Home() {
           <p className="eyebrow light">Piscina · Playa Luna</p>
           <h2 id="pool-title">Un tuffo<br /><em>nell’estate.</em></h2>
           <p>La piscina all’aperto di Playa Luna completa la giornata al mare: uno spazio dedicato al divertimento dei più piccoli e al relax di tutta la famiglia, da maggio a settembre.</p>
-          <a className="text-link light-link" href={poolWhatsapp} target="_blank" rel="noreferrer" data-event="whatsapp_pool">Chiedi disponibilità <span aria-hidden="true">→</span></a>
+          {season.summer ? (
+            <a className="text-link light-link" href={poolWhatsapp} target="_blank" rel="noreferrer" data-event="whatsapp_pool">Chiedi disponibilità <span aria-hidden="true">→</span></a>
+          ) : (
+            <a className="text-link light-link" href="/piscina">Riapre a maggio · Scopri la piscina <span aria-hidden="true">→</span></a>
+          )}
         </div>
       </section>
 
@@ -244,9 +248,9 @@ export default function Home() {
             <PageMedia video="/videos/playa-luna/pvt-playa.mp4" alt="Allestimento elegante per un evento al Playa Luna" sizes="(max-width: 800px) 100vw, 52vw" fill />
           </figure>
           <div className="event-types" role="group" aria-label="Tipologie di eventi">
-            <div><span>01</span><h3>Private party</h3><p>Compleanni, lauree e feste su misura.</p></div>
-            <div><span>02</span><h3>Wedding</h3><p>Ricevimenti e promesse a pochi passi dal mare.</p></div>
-            <div><span>03</span><h3>Corporate</h3><p>Pranzi, meeting ed eventi aziendali.</p></div>
+            <a href="/eventi" data-event="events_page_click"><span>01</span><h3>Private party</h3><p>Compleanni, lauree, comunioni e feste su misura.</p></a>
+            <a href="/wedding" data-event="wedding_page_click"><span>02</span><h3>Wedding</h3><p>Ricevimenti e promesse a pochi passi dal mare.</p></a>
+            <a href="/eventi" data-event="events_page_click"><span>03</span><h3>Corporate</h3><p>Pranzi, meeting ed eventi aziendali.</p></a>
           </div>
         </div>
       </section>
@@ -258,8 +262,17 @@ export default function Home() {
         <div className="final-cta-shade" />
         <div className="final-cta-content">
           <p className="eyebrow light">La tua giornata comincia qui</p>
-          <h2 id="final-title">Ci vediamo<br /><em>al mare?</em></h2>
-          <a className="pill-button linen" href={beachWhatsapp} target="_blank" rel="noreferrer" data-event="whatsapp_beach">Prenota su WhatsApp <span aria-hidden="true">↗</span></a>
+          {season.summer ? (
+            <>
+              <h2 id="final-title">Ci vediamo<br /><em>al mare?</em></h2>
+              <a className="pill-button linen" href={beachWhatsapp} target="_blank" rel="noreferrer" data-event="whatsapp_beach">Prenota su WhatsApp <span aria-hidden="true">↗</span></a>
+            </>
+          ) : (
+            <>
+              <h2 id="final-title">Pranzo<br /><em>sul mare?</em></h2>
+              <a className="pill-button linen" href={restaurantWhatsapp} target="_blank" rel="noreferrer" data-event="whatsapp_restaurant">Prenota un tavolo <span aria-hidden="true">↗</span></a>
+            </>
+          )}
         </div>
       </section>
       </main>

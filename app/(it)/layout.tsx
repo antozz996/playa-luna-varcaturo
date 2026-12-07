@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "../globals.css";
 import "../food-gallery-three.css";
+import { fontClasses } from "@/app/lib/fonts";
 import { AnalyticsConsent } from "@/app/components/analytics-consent";
 import { WhatsappSource } from "@/app/components/whatsapp-source";
 import { NewsletterPopup } from "@/app/components/newsletter-popup";
@@ -58,7 +59,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="it">
+    <html lang="it" className={fontClasses}>
       <body>
         <a className="skip-link" href="#main">Vai al contenuto</a>
         {children}
