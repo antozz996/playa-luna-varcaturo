@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { FloatAfterHero } from "@/app/components/float-after-hero";
 import { PageMedia } from "@/app/components/page-media";
 import { SiteFooter } from "@/app/components/site-footer";
+import { GoogleReviews } from "@/app/components/google-reviews";
 import { SiteHeader } from "@/app/components/site-header";
 import { languageAlternates, whatsappLinks } from "@/app/lib/i18n";
 import { businessSchema, jsonLd } from "@/app/lib/schema";
@@ -247,6 +248,8 @@ export default function HomeEn() {
           </div>
         </div>
       </section>
+
+      <GoogleReviews items={["tonia", "giaccio", "luigi"]} locale="en" />
 
       <section className="final-cta" aria-labelledby="final-title">
         <PageMedia src="/images/playa-luna/final-cta-2f8a5852.webp" alt="Reserved spot next to the Playa Luna pool" sizes="100vw" fill position="50% 58%" />

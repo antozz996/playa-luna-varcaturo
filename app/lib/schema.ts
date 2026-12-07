@@ -90,6 +90,7 @@ export function businessSchema(image: string) {
     sameAs: [
       "https://www.instagram.com/lidoplayaluna/",
       "https://www.facebook.com/Complesso.Playa.Luna/",
+      mapsUrl,
     ],
   };
 }

@@ -3,6 +3,7 @@ import { languageAlternates } from "@/app/lib/i18n";
 import { FloatAfterHero } from "@/app/components/float-after-hero";
 import { PageMedia } from "@/app/components/page-media";
 import { SiteFooter } from "@/app/components/site-footer";
+import { GoogleReviews } from "@/app/components/google-reviews";
 import { SiteHeader } from "@/app/components/site-header";
 import { businessSchema, jsonLd } from "@/app/lib/schema";
 import {
@@ -246,6 +247,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <GoogleReviews items={["tonia", "giaccio", "luigi"]} />
 
       <section className="final-cta" aria-labelledby="final-title">
         <PageMedia src="/images/playa-luna/final-cta-2f8a5852.webp" alt="Postazione riservata accanto alla piscina Playa Luna" sizes="100vw" fill position="50% 58%" />

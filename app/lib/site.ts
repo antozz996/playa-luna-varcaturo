@@ -65,7 +65,7 @@ export const weddingWhatsapp = whatsapp("393505908393", [
 ]);
 
 export const mapsUrl =
-  "https://www.google.com/maps/search/?api=1&query=Playa+Luna+Via+Marina+di+Varcaturo+42";
+  "https://maps.google.com/?cid=6454711674254836620";
 
 /**
  * Legal entity (titolare del trattamento / dati societari, art. 13 GDPR e art. 2250 c.c.).

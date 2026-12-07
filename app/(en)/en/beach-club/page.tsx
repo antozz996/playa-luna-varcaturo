@@ -53,6 +53,7 @@ export default function BeachClubPageEn() {
         "Bar and restaurant for lunch",
         "Free parking, pets welcome, accessible venue",
       ]}
+      reviews={["giaccio", "luigi", "lucky"]}
       faqs={beachFaqsEn}
       ctaLabel={`${seasonState(new Date(), "en").beachCta ?? "Book your spot"} on WhatsApp`}
       telephone={beachPhoneNumber}

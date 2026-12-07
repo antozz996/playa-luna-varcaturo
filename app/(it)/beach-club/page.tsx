@@ -51,6 +51,7 @@ export default function BeachClubPage() {
         "Bar e ristorante per il pranzo",
         "Parcheggio gratuito, animali ammessi, struttura accessibile",
       ]}
+      reviews={["giaccio", "luigi", "lucky"]}
       faqs={beachFaqs}
       ctaLabel={`${seasonState().beachCta ?? "Prenota il tuo posto"} su WhatsApp`}
       telephone={beachPhoneNumber}

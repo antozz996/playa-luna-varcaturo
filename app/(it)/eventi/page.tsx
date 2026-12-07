@@ -4,6 +4,7 @@ import { PageMedia } from "@/app/components/page-media";
 import { SiteFooter } from "@/app/components/site-footer";
 import { SiteHeader } from "@/app/components/site-header";
 import { Faq } from "@/app/components/faq";
+import { GoogleReviews } from "@/app/components/google-reviews";
 import { KeyFacts } from "@/app/components/key-facts";
 import { eventFaqs } from "@/app/lib/faqs";
 import { breadcrumbSchema, eventVenueSchema, jsonLd } from "@/app/lib/schema";
@@ -131,6 +132,8 @@ export default function EventsPage() {
           </div>
         </div>
       </section>
+
+      <GoogleReviews items={["lucia", "vincenza", "enza"]} />
 
       <Faq items={eventFaqs} />
 

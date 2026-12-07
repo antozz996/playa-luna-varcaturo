@@ -48,6 +48,7 @@ export default function RestaurantPage() {
       infoHeading={["A tavola,", "vista mare."]}
       ctaHeading={["Ti teniamo", "un tavolo?"]}
       menuHref="/menu-ristorante"
+      reviews={["luca", "melania", "pasquale"]}
       faqs={restaurantFaqs}
       ctaLabel="Prenota su WhatsApp"
       floatLabel="Prenota un tavolo"

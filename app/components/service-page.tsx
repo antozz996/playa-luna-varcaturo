@@ -5,6 +5,8 @@ import { SiteHeader } from "./site-header";
 import type { FaqItem } from "../lib/faqs";
 import { breadcrumbSchema, departmentSchema, jsonLd } from "../lib/schema";
 import { Faq } from "./faq";
+import { GoogleReviews } from "./google-reviews";
+import type { ReviewKey } from "../lib/reviews";
 import { KeyFacts, type KeyFact } from "./key-facts";
 import { ui, whatsappLinks, type Locale } from "../lib/i18n";
 import { siteUrl } from "../lib/site";
@@ -34,6 +36,7 @@ type ServicePageProps = {
   /** Extra schema.org properties for this department (e.g. opening hours). */
   schemaExtra?: Record<string, unknown>;
   faqs?: FaqItem[];
+  reviews?: ReviewKey[];
   locale?: Locale;
   /** Short seasonal notice shown under the hero intro (e.g. "Il lido riapre a maggio"). */
   notice?: string;
@@ -71,6 +74,7 @@ export function ServicePage({
   schemaType = "LocalBusiness",
   schemaExtra,
   faqs,
+  reviews,
   notice,
   secondaryCta,
   facts,
@@ -177,6 +181,7 @@ export function ServicePage({
         </figure>
       </section>
 
+      {reviews?.length ? <GoogleReviews items={reviews} locale={locale} /> : null}
       {faqs?.length ? <Faq items={faqs} locale={locale} /> : null}
 
       <section className="service-cta">

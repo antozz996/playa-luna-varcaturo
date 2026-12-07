@@ -2874,6 +2874,92 @@ footer {
   line-height: 1.35;
 }
 
+/* Recensioni Google */
+.google-reviews {
+  padding-block: clamp(48px, 6vw, 88px);
+}
+
+.google-reviews-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 24px;
+}
+
+.google-reviews-head h2.eyebrow {
+  margin: 0;
+  font-family: inherit;
+}
+
+.google-reviews-score {
+  margin: 0;
+  font-size: 15px;
+}
+
+.google-reviews-score strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px;
+}
+
+.google-reviews-score span {
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
+  font-size: 13px;
+}
+
+.google-reviews-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.google-reviews-list figure {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.google-reviews-list blockquote {
+  margin: 0;
+}
+
+.google-reviews-list blockquote p {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.google-reviews-list figcaption {
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
+  font-size: 13px;
+}
+
+.google-reviews-note {
+  margin: 16px 0 0;
+  font-size: 13px;
+}
+
+.google-reviews-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 20px 0 0;
+}
+
+.google-reviews-links a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
 /* Avviso stagionale (home e pagina spiaggia) */
 .season-notice {
   display: inline-flex;

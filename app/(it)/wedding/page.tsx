@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageMedia } from "@/app/components/page-media";
 import { SiteFooter } from "@/app/components/site-footer";
+import { GoogleReviews } from "@/app/components/google-reviews";
 import { SiteHeader } from "@/app/components/site-header";
 import { Faq } from "@/app/components/faq";
 import { KeyFacts } from "@/app/components/key-facts";
@@ -129,6 +130,8 @@ export default function WeddingPage() {
           </div>
         </div>
       </section>
+
+      <GoogleReviews items={["tonia", "genny"]} />
 
       <Faq items={weddingFaqs} title="Domande frequenti sul matrimonio" />
 
