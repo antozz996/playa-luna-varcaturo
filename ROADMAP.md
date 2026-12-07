@@ -178,7 +178,7 @@ Già fatti o scelti in precedenza, quindi esclusi: codice fonte nei messaggi Wha
 
 ## 1. Sistemazioni rapide (settimana 1, solo codice)
 - [x] Banner cookie su mobile ancora alto circa 235 px a 390×844: copre "Prenota un tavolo" ed "Eventi e matrimoni". Portarlo sotto i 110 px (UX-08).
-- [~] Footer IT/EN con REA, capitale sociale, Registro Imprese, PEC ed email: servono i dati dalla visura (LP-01).
+- [x] Footer IT/EN con REA, capitale sociale, Registro Imprese, PEC ed email: servono i dati dalla visura (LP-01).
 - [x] JSON-LD: blocchi orari 09:00-18:30 e 08:00-19:15 sovrapposti, estate con `validThrough 2026-09-30` scaduta. Validità invernale ott-apr ed estiva dall'anno corrente, pranzo 12:30-16 (ST-11).
 - [x] Meta description sotto i 160 caratteri: home 171, /contatti 183, /menu-ristorante 184, /en 182 (ST-09).
 - [x] `.card-number` con contrasto 1,76:1 da PageSpeed, da ricontrollare. `aria-label` del selettore lingua che contenga "EN" (AC-02, AC-05).
@@ -222,7 +222,7 @@ Già fatti o scelti in precedenza, quindi esclusi: codice fonte nei messaggi Wha
 
 Restano aperti:
 - **Banner** (deciso 7/12): su mobile in alto, sotto l'header; a 390×844 le CTA 01 e 02 della hero restano visibili. _Verificato nel browser._
-- **Footer**: REA e capitale sociale da inserire in `legalEntity` (`app/lib/site.ts`) dalla visura.
+- **Footer**: REA NA-1012215 e capitale 20.000,00 € i.v. inseriti dalla visura del 07/05/2025. Nella visura l'unità locale risulta in Via Marina di Varcaturo snc, 81030 Castel Volturno (CE), REA CE-352062, mentre il sito indica Via Marina di Varcaturo 42, 80014 Giugliano in Campania (NA): da chiarire per il NAP (PO-02).
 - **Video** (deciso 7/12, via di mezzo): 7 video desktop ricodificati a circa 900 kbps (H.264 two-pass, stessa risoluzione), da 2,4-3,8 MB a 1,6-1,7 MB. Stessi nomi: i browser li tenevano in cache al massimo 7 giorni.
 - **Newsletter**: privacy IT/EN già allineate in locale; double opt-in e popup dopo il banner da verificare dopo il deploy.
 - **Clarity**: impostare il masking "Strict" nel pannello (azione tua).

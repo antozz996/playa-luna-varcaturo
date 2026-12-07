@@ -78,9 +78,9 @@ export const legalEntity = {
   pec: "lidoplayaluna@pec.it",
   email: "info@playaluna.it",
   /** From the company registration record (visura camerale): e.g. "NA-1234567". Shown in the footer when filled in. */
-  rea: "",
+  rea: "NA-1012215",
   /** Paid-up share capital, e.g. "10.000,00". Shown in the footer when filled in. */
-  shareCapital: "",
+  shareCapital: "20.000,00",
   companyRegister: "Registro Imprese di Napoli",
 };
 
