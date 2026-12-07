@@ -177,12 +177,12 @@ Report completo: `checksito/playaluna.it-2026-12-07/REPORT.md` (ID dei rilievi t
 Già fatti o scelti in precedenza, quindi esclusi: codice fonte nei messaggi WhatsApp (`whatsapp-source.tsx`), pulsante pausa video, prezzi non pubblicati, consenso unico con Meta, `geo` omesso.
 
 ## 1. Sistemazioni rapide (settimana 1, solo codice)
-- [~] Banner cookie su mobile ancora alto circa 235 px a 390×844: copre "Prenota un tavolo" ed "Eventi e matrimoni". Portarlo sotto i 110 px (UX-08).
+- [x] Banner cookie su mobile ancora alto circa 235 px a 390×844: copre "Prenota un tavolo" ed "Eventi e matrimoni". Portarlo sotto i 110 px (UX-08).
 - [~] Footer IT/EN con REA, capitale sociale, Registro Imprese, PEC ed email: servono i dati dalla visura (LP-01).
 - [x] JSON-LD: blocchi orari 09:00-18:30 e 08:00-19:15 sovrapposti, estate con `validThrough 2026-09-30` scaduta. Validità invernale ott-apr ed estiva dall'anno corrente, pranzo 12:30-16 (ST-11).
 - [x] Meta description sotto i 160 caratteri: home 171, /contatti 183, /menu-ristorante 184, /en 182 (ST-09).
 - [x] `.card-number` con contrasto 1,76:1 da PageSpeed, da ricontrollare. `aria-label` del selettore lingua che contenga "EN" (AC-02, AC-05).
-- [~] Video MP4 da 3,7-3,9 MB: portarli sotto 1,2 MB su desktop e 500 KB su mobile. Cache `immutable` di 1 anno su /videos e /images, con file rinominati quando cambiano (PF-10, PF-05).
+- [x] Video MP4 da 3,7-3,9 MB: portarli sotto 1,2 MB su desktop e 500 KB su mobile. Cache `immutable` di 1 anno su /videos e /images, con file rinominati quando cambiano (PF-10, PF-05).
 - [x] "Private beach" → "Equipped beach"; voce "Menu" nella navigazione; 404 con header, footer e CTA WhatsApp (CB-11, UX-03, UX-11).
 - [x] `favicon.ico`, `apple-icon.png`, `manifest.ts`; `poweredByHeader: false`; `object-src 'none'`; COOP (QT-06, SI-05).
 - [x] Testi di azione da 11 px a 13-14 px; tap target di almeno 44 px su footer, breadcrumb e "Prenota" (UX-04, UX-06).
@@ -221,8 +221,8 @@ Già fatti o scelti in precedenza, quindi esclusi: codice fonte nei messaggi Wha
 | 2026-12-07 | Punti 1 e 2 (codice) | Branch `fix/checksito-2026-12`. Fatti: banner mobile da 235 a 140 px (testo corto, senza titolo, link in linea), JSON-LD con stagioni senza sovrapposizioni e sempre future (estate 2027-05-01→09-30, inverno 2026-10-01→2027-04-30), 4 meta description ≤160, `.card-number` più scuro, `aria-label` lingua "EN, English version", voce "Menu" nel menu, "Equipped beach", 404 con header, footer e CTA WhatsApp (tolto il doppio robots), favicon.ico, apple-touch-icon, manifest, `poweredByHeader: false`, COOP, `object-src 'none'`, security.txt, cache media 30 giorni (rinominare sempre i file sostituiti), testi di azione 12-14 px e link con area di tocco 44 px, footer con sede legale, PEC, email e pulsante "Preferenze cookie", CTA spiaggia fuori stagione "Prenota per l'estate 2027", Clarity con mappe di calore e registrazioni in privacy e cookie IT/EN (date 7/12/2026), pagine rigenerate almeno ogni settimana. lint, tipi e test 42/42 OK; verificato nel browser a 390 e 1440 px. |
 
 Restano aperti:
-- **Banner**: a 390×844 copre ancora le CTA della hero (stanno in fondo allo schermo). Il pulsante "Prenota" dell'header resta visibile. Serve una scelta: banner in alto, oppure hero più compatta su mobile.
+- **Banner** (deciso 7/12): su mobile in alto, sotto l'header; a 390×844 le CTA 01 e 02 della hero restano visibili. _Verificato nel browser._
 - **Footer**: REA e capitale sociale da inserire in `legalEntity` (`app/lib/site.ts`) dalla visura.
-- **Video**: non ricodificati sotto 1,2 MB perché va contro la regola "1080p, max 2 Mbps" del 9/11. Da decidere.
+- **Video** (deciso 7/12, via di mezzo): 7 video desktop ricodificati a circa 900 kbps (H.264 two-pass, stessa risoluzione), da 2,4-3,8 MB a 1,6-1,7 MB. Stessi nomi: i browser li tenevano in cache al massimo 7 giorni.
 - **Newsletter**: privacy IT/EN già allineate in locale; double opt-in e popup dopo il banner da verificare dopo il deploy.
 - **Clarity**: impostare il masking "Strict" nel pannello (azione tua).

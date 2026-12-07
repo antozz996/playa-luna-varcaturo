@@ -1910,10 +1910,12 @@ footer {
     padding-bottom: 100px;
   }
 
-  /* Compact banner on mobile (~130 px) so the hero booking buttons stay visible. */
+  /* Compact banner (~140 px) at the top on mobile, under the header: the hero booking buttons sit at the
+     bottom of the screen and stay visible and clickable until the visitor chooses. */
   .cookie-banner {
+    top: 84px;
     right: 8px;
-    bottom: 8px;
+    bottom: auto;
     width: calc(100% - 16px);
     padding: 10px 12px;
     grid-template-columns: 1fr;
@@ -1935,11 +1937,6 @@ footer {
   .cookie-close {
     top: 0;
     right: 0;
-  }
-
-  /* While the banner is open, lift the floating booking button above it. */
-  body:has(.cookie-banner) .whatsapp-float {
-    bottom: 146px;
   }
 
   .cookie-actions {
