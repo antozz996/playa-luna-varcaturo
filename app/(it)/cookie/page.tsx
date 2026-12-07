@@ -63,7 +63,7 @@ export default function CookiePage() {
       <article className="legal-page shell">
         <p className="eyebrow">Preferenze</p>
         <h1>Cookie Policy</h1>
-        <p className="legal-updated">Ultimo aggiornamento: 10 novembre 2026</p>
+        <p className="legal-updated">Ultimo aggiornamento: 7 dicembre 2026</p>
 
         <h2>Strumenti tecnici</h2>
         <p>Sono necessari al funzionamento del sito e non richiedono consenso. Il sito non usa cookie tecnici propri: salva nella memoria del browser solo la tua scelta sul banner e, per la durata della visita, un codice di provenienza che resta sul tuo dispositivo.</p>
@@ -72,8 +72,9 @@ export default function CookiePage() {
         <h2>Cookie di analisi (solo con consenso)</h2>
         <p>
           Google Analytics e Microsoft Clarity vengono caricati <strong>solo dopo che hai premuto “Accetta”</strong>.
-          Prima del consenso il sito non invia dati a Google né a Microsoft. Li usiamo per statistiche aggregate e per
-          capire come migliorare le pagine; non li usiamo per pubblicità. I dati possono essere trasferiti negli Stati
+          Prima del consenso il sito non invia dati a Google né a Microsoft. Li usiamo per statistiche e per capire come
+          migliorare le pagine: Clarity crea mappe di calore e registrazioni delle sessioni (movimenti, clic e
+          scorrimento, con i testi mascherati). Non li usiamo per pubblicità. I dati possono essere trasferiti negli Stati
           Uniti come descritto nella <Link href="/privacy">privacy policy</Link>.
         </p>
         <CookieTable caption="Cookie di analisi" rows={analytics} />

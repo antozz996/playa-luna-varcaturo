@@ -24,24 +24,28 @@ export const postalAddress = {
 };
 
 const everyDay = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-const year = new Date().getFullYear();
 
-function seasonal(opens: string, closes: string, validFrom: string, validThrough: string) {
-  return {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: everyDay,
-    opens,
-    closes,
-    validFrom: `${year}-${validFrom}`,
-    validThrough: `${year}-${validThrough}`,
-  };
+function spec(opens: string, closes: string, validFrom: string, validThrough: string) {
+  return { "@type": "OpeningHoursSpecification", dayOfWeek: everyDay, opens, closes, validFrom, validThrough };
 }
 
-/** Regular hours = winter bar; from May to September the structure opens 8–19:15 (summer bar, lido 8–19). */
-export const businessOpeningHours = [
-  { "@type": "OpeningHoursSpecification", dayOfWeek: everyDay, opens: openingHours.barWinter.opens, closes: openingHours.barWinter.closes },
-  seasonal(openingHours.barSummer.opens, openingHours.barSummer.closes, openingHours.barSummer.validFrom, openingHours.barSummer.validThrough),
-];
+/**
+ * Two non-overlapping seasons, always pointing at the current or next one (never a past date):
+ * summer 1 May – 30 September (bar 8–19:15, lido 8–19), winter 1 October – 30 April (bar 9–18:30).
+ * Pages using this revalidate, so the dates roll over on their own.
+ */
+export function businessOpeningHours(now: Date = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome", year: "numeric", month: "numeric" }).formatToParts(now);
+  const year = Number(parts.find((p) => p.type === "year")?.value);
+  const month = Number(parts.find((p) => p.type === "month")?.value);
+  const summerYear = month >= 10 ? year + 1 : year;
+  const winterStart = month <= 4 ? year - 1 : year;
+  const { barSummer, barWinter } = openingHours;
+  return [
+    spec(barSummer.opens, barSummer.closes, `${summerYear}-${barSummer.validFrom}`, `${summerYear}-${barSummer.validThrough}`),
+    spec(barWinter.opens, barWinter.closes, `${winterStart}-10-01`, `${winterStart + 1}-04-30`),
+  ];
+}
 
 export const restaurantOpeningHours = [
   { "@type": "OpeningHoursSpecification", dayOfWeek: everyDay, opens: openingHours.restaurant.opens, closes: openingHours.restaurant.closes },
@@ -68,7 +72,7 @@ export function businessSchema(image: string) {
     servesCuisine: ["Mediterranea", "Pesce"],
     hasMenu: `${siteUrl}/menu-ristorante`,
     acceptsReservations: true,
-    openingHoursSpecification: businessOpeningHours,
+    openingHoursSpecification: businessOpeningHours(),
     amenityFeature: [
       ["Parcheggio gratuito", amenities.freeParking],
       ["Animali ammessi", amenities.petsAllowed],
@@ -82,6 +86,7 @@ export function businessSchema(image: string) {
       { "@type": "ContactPoint", contactType: "Ristorante", telephone: restaurantPhoneNumber, availableLanguage: "it" },
       { "@type": "ContactPoint", contactType: "Eventi", telephone: eventPhoneNumber, availableLanguage: "it" },
     ],
+    alternateName: ["Lido Playa Luna", "Complesso Playa Luna", "Playa Luna Beach Club"],
     sameAs: [
       "https://www.instagram.com/lidoplayaluna/",
       "https://www.facebook.com/Complesso.Playa.Luna/",

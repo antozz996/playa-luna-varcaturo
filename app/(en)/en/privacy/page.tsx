@@ -24,7 +24,7 @@ export default function PrivacyPageEn() {
       <article className="legal-page shell">
         <p className="eyebrow">Notice under art. 13 GDPR</p>
         <h1>Privacy Policy</h1>
-        <p className="legal-updated">Last updated: 29 November 2026</p>
+        <p className="legal-updated">Last updated: 7 December 2026</p>
         <p>
           This is an English translation for convenience. In case of discrepancy, the{" "}
           <Link href="/privacy" hrefLang="it">Italian version</Link> prevails.
@@ -54,7 +54,8 @@ export default function PrivacyPageEn() {
           address, browser type, requested page, date and time.{" "}
           <strong>Cookie preference:</strong> the choice you make in the banner is stored on your device.{" "}
           <strong>Usage statistics:</strong> only if you consent, Google Analytics and Microsoft Clarity collect data on
-          how the site is used (pages visited, clicks, device, approximate location).{" "}
+          how the site is used (pages visited, clicks, device, approximate location); Clarity also creates heatmaps and
+          session recordings (movements, clicks and scrolling on the page, with text masked).{" "}
           <strong>Advertising data:</strong> only if you consent, the Meta Pixel tells Meta the pages visited, the clicks on
           WhatsApp and phone and technical browser identifiers (cookies, IP address, device).{" "}
           <strong>Data you send us:</strong> when you contact us by phone, WhatsApp or email we process the data you

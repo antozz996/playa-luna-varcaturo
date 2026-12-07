@@ -5,6 +5,9 @@ import { AnalyticsConsent } from "@/app/components/analytics-consent";
 import { WhatsappSource } from "@/app/components/whatsapp-source";
 import { NewsletterPopup } from "@/app/components/newsletter-popup";
 
+// Every page is regenerated at least weekly, so the footer year and seasonal dates never go stale.
+export const revalidate = 604800;
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://playaluna.it"),
   title: {
@@ -35,8 +38,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
   },
   icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
+    icon: [{ url: "/favicon.ico", sizes: "48x48" }, { url: "/favicon.svg", type: "image/svg+xml" }],
+    apple: "/apple-touch-icon.png",
   },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,

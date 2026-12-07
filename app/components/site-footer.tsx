@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ui, type Locale } from "../lib/i18n";
+import { CookiePreferencesButton } from "./cookie-preferences-button";
 import { NewsletterSignup } from "./newsletter-signup";
 import {
   address,
@@ -48,11 +49,24 @@ export function SiteFooter({ locale = "it" }: { locale?: Locale }) {
       </div>
       <div className="shell footer-bottom">
         <p>
-          © {new Date().getFullYear()} {hasLegalEntity ? `${legalEntity.name} · ${f.vat} ${legalEntity.vatNumber}` : "Playa Luna"}
+          © {new Date().getFullYear()} {hasLegalEntity ? legalEntity.name : "Playa Luna"}
         </p>
-        <div><Link href={f.privacy}>Privacy</Link><Link href={f.cookie}>Cookie</Link></div>
+        <div>
+          <Link href={f.privacy}>Privacy</Link>
+          <Link href={f.cookie}>Cookie</Link>
+          <CookiePreferencesButton locale={locale} compact />
+        </div>
         <p>{f.motto}</p>
       </div>
+      {hasLegalEntity ? (
+        <p className="shell footer-legal">
+          {legalEntity.name} · {f.office} {legalEntity.registeredOffice} · {f.vat} {legalEntity.vatNumber}
+          {legalEntity.rea ? ` · ${legalEntity.companyRegister}, REA ${legalEntity.rea}` : ""}
+          {legalEntity.shareCapital ? ` · ${f.capital} € ${legalEntity.shareCapital} i.v.` : ""}
+          {" · PEC "}<a href={`mailto:${legalEntity.pec}`}>{legalEntity.pec}</a>
+          {" · "}<a href={`mailto:${legalEntity.email}`} data-event="email_click">{legalEntity.email}</a>
+        </p>
+      ) : null}
     </footer>
   );
 }

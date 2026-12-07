@@ -5,7 +5,7 @@ import { hoursLabel, pageOpenGraph } from "@/app/lib/site";
 
 const title = "Menu del ristorante sul mare";
 const description =
-  `Il menu 2026 del ristorante Playa Luna a Marina di Varcaturo: antipasti di mare, primi, secondi di pesce, dessert, vini e drink, con prezzi e allergeni. Pranzo tutti i giorni ${hoursLabel.lunch}.`;
+  `Menu 2026 del ristorante Playa Luna a Marina di Varcaturo: antipasti di mare, primi, pesce, dessert, vini e drink, con prezzi e allergeni. Pranzo ${hoursLabel.lunch}.`;
 
 export const metadata: Metadata = {
   title,

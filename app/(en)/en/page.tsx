@@ -13,7 +13,7 @@ const HERO_IMAGE = "/images/playa-luna/hero-beach.webp";
 export const revalidate = 86400;
 
 const description =
-  "Beach club, seafood restaurant, children's pool and private events in Marina di Varcaturo, near Naples. Beach open May to September, restaurant all year round. Book on WhatsApp.";
+  "Beach club, seafood restaurant, children's pool and events in Marina di Varcaturo, near Naples. Beach May–September, restaurant all year. Book on WhatsApp.";
 
 export const metadata: Metadata = {
   title: { absolute: "Playa Luna | Beach club and seafood restaurant near Naples" },
@@ -153,12 +153,12 @@ export default function HomeEn() {
             <h2 id="beach-title">Your summer,{" "}<br /><em>facing Ischia and Procida.</em></h2>
             <p>Umbrellas, sunbeds and a stretch of coast to enjoy at your own pace. Well-kept spaces, facilities for the whole family and the sea always in sight.</p>
             <ul className="feature-list" aria-label="Beach club facilities">
-              <li><span>01</span> Private beach</li>
+              <li><span>01</span> Equipped beach</li>
               <li><span>02</span> Bar & light lunch</li>
               <li><span>03</span> Showers and facilities</li>
               <li><span>04</span> Family area</li>
             </ul>
-            <a className="pill-button dark" href={wa.beach} target="_blank" rel="noreferrer" data-event="whatsapp_beach">Book your spot <span aria-hidden="true">↗</span></a>
+            <a className="pill-button dark" href={wa.beach} target="_blank" rel="noreferrer" data-event="whatsapp_beach">{season.beachCta ?? "Book your spot"} <span aria-hidden="true">↗</span></a>
           </div>
           <figure className="beach-main-image">
             <PageMedia

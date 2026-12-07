@@ -185,7 +185,7 @@ const bannerText = {
     aria: "Preferenze cookie",
     close: "Chiudi: continua senza cookie facoltativi",
     title: "La tua privacy",
-    body: "Con il tuo consenso usiamo Google Analytics e Microsoft Clarity per capire come viene usato il sito, e il Pixel di Meta per misurare e mostrare le nostre inserzioni su Facebook e Instagram. Senza consenso nessuno di questi strumenti viene attivato.",
+    body: "Se accetti, usiamo Google Analytics e Microsoft Clarity per le statistiche e il Pixel di Meta per le inserzioni su Facebook e Instagram. Se rifiuti, non attiviamo nulla.",
     cookie: { href: "/cookie", label: "Cookie policy" },
     privacy: { href: "/privacy", label: "Privacy" },
     reject: "Rifiuta",
@@ -195,7 +195,7 @@ const bannerText = {
     aria: "Cookie preferences",
     close: "Close: continue without optional cookies",
     title: "Your privacy",
-    body: "With your consent we use Google Analytics and Microsoft Clarity to understand how the site is used, and the Meta Pixel to measure and show our ads on Facebook and Instagram. Without consent none of these tools is turned on.",
+    body: "If you accept, we use Google Analytics and Microsoft Clarity for statistics and the Meta Pixel for our Facebook and Instagram ads. If you reject, nothing is turned on.",
     cookie: { href: "/en/cookie", label: "Cookie policy" },
     privacy: { href: "/en/privacy", label: "Privacy" },
     reject: "Reject",
@@ -285,10 +285,12 @@ export function AnalyticsConsent({ locale = "it" }: { locale?: "it" | "en" }) {
       </button>
       <div>
         <p className="cookie-title">{text.title}</p>
-        <p>{text.body}</p>
-        <p className="cookie-links">
-          <a href={text.cookie.href}>{text.cookie.label}</a>
-          <a href={text.privacy.href}>{text.privacy.label}</a>
+        <p>
+          {text.body}{" "}
+          <span className="cookie-links">
+            <a href={text.cookie.href}>{text.cookie.label}</a>
+            <a href={text.privacy.href}>{text.privacy.label}</a>
+          </span>
         </p>
       </div>
       <div className="cookie-actions">

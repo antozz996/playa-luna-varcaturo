@@ -23,7 +23,7 @@ export const revalidate = 604800;
 
 const title = "Contact, opening hours and directions";
 const description =
-  `Opening hours, phone numbers and directions for Playa Luna in Marina di Varcaturo, near Naples: beach ${hoursLabel.lido} and bar ${hoursLabel.barSummer} from May to September, bar ${hoursLabel.barWinter} from October to April, lunch ${hoursLabel.lunch} all year round.`;
+  `Opening hours, phones and directions for Playa Luna in Marina di Varcaturo, near Naples: beach ${hoursLabel.lido} May–Sep, bar ${hoursLabel.barWinter} in winter, lunch ${hoursLabel.lunch} all year.`;
 
 export const metadata: Metadata = {
   title,

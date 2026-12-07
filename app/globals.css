@@ -90,7 +90,7 @@ ul {
   gap: 12px;
   color: color-mix(in srgb, var(--ink) 80%, transparent);
   font-family: inherit;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.2em;
   line-height: 1;
@@ -168,7 +168,7 @@ h2 {
 .desktop-nav a {
   position: relative;
   padding: 12px 0;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.13em;
   text-transform: uppercase;
@@ -230,11 +230,13 @@ h2 {
 
 .header-cta {
   display: inline-flex;
+  min-height: 44px;
+  align-items: center;
   padding: 12px 0;
   border-bottom: 1px solid currentColor;
   gap: 14px;
   justify-self: end;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -374,7 +376,7 @@ h2 {
   border-bottom: 1px solid currentColor;
   gap: 44px;
   align-items: center;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -421,9 +423,9 @@ h2 {
   height: 46px;
   border: 1px solid rgba(255, 255, 255, 0.68);
   border-radius: 50%;
-  background: rgba(25, 28, 26, 0.22);
+  background: rgba(25, 28, 26, 0.62);
   color: var(--white);
-  font-size: 11px;
+  font-size: 12px;
   place-items: center;
   backdrop-filter: blur(8px);
 }
@@ -528,7 +530,7 @@ h2 {
   gap: 34px;
   align-items: center;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -859,7 +861,7 @@ footer {
 
 .footer-brand > p {
   color: rgba(255, 255, 255, 0.74);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -868,7 +870,7 @@ footer {
 .footer-label {
   margin-bottom: 24px;
   color: rgba(255, 255, 255, 0.74);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -895,8 +897,9 @@ footer {
   border-top: 1px solid rgba(255, 255, 255, 0.16);
   grid-template-columns: 1fr auto 1fr;
   gap: 30px;
+  align-items: center;
   color: rgba(255, 255, 255, 0.74);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.13em;
   text-transform: uppercase;
@@ -904,7 +907,60 @@ footer {
 
 .footer-bottom div {
   display: flex;
-  gap: 28px;
+  flex-wrap: wrap;
+  gap: 0 28px;
+}
+
+.footer-link-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
+.footer-link-button:hover,
+.footer-link-button:focus-visible {
+  color: var(--white);
+}
+
+.footer-legal {
+  padding-top: 18px;
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.footer-legal a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-legal a:hover,
+.footer-legal a:focus-visible {
+  color: var(--white);
+}
+
+/* Touch targets of at least 44 px for inline links (footer, breadcrumbs). */
+.footer-bottom a,
+.breadcrumbs a,
+.events-breadcrumbs-v2 a,
+.wedding-breadcrumbs-v2 a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+
+.footer-grid > div:not(.footer-brand) a {
+  min-height: 44px;
+  margin-bottom: 0;
+  padding: 10px 0;
 }
 
 .footer-bottom a:hover,
@@ -1218,7 +1274,7 @@ footer {
   color: var(--white);
   gap: 9px;
   align-items: center;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1270,7 +1326,7 @@ footer {
   margin-bottom: auto;
   color: rgba(255, 255, 255, 0.85);
   gap: 10px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1416,7 +1472,7 @@ footer {
 .contact-options b {
   margin-top: auto;
   padding-top: 30px;
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.13em;
   text-transform: uppercase;
 }
@@ -1559,7 +1615,7 @@ footer {
   display: inline-block;
   margin-top: 10px;
   border-bottom: 1px solid currentColor;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1588,8 +1644,12 @@ footer {
 }
 
 .cookie-banner .cookie-links {
-  display: flex;
-  gap: 18px;
+  display: inline-flex;
+  gap: 14px;
+}
+
+.cookie-banner .cookie-links a {
+  margin-top: 0;
 }
 
 .cookie-actions button {
@@ -1599,7 +1659,7 @@ footer {
   background: transparent;
   color: var(--ink);
   cursor: pointer;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -1850,32 +1910,36 @@ footer {
     padding-bottom: 100px;
   }
 
-  /* Compact banner on mobile so the booking buttons stay reachable. */
+  /* Compact banner on mobile (~130 px) so the hero booking buttons stay visible. */
   .cookie-banner {
-    right: 10px;
-    bottom: 10px;
-    width: calc(100% - 20px);
-    padding: 14px 16px;
+    right: 8px;
+    bottom: 8px;
+    width: calc(100% - 16px);
+    padding: 10px 12px;
     grid-template-columns: 1fr;
-    gap: 10px;
+    gap: 8px;
   }
 
+  /* The title is visual only: the banner keeps its name through aria-label. */
   .cookie-title {
-    font-size: 18px;
+    display: none;
   }
 
   .cookie-banner div > p:not(.cookie-title) {
-    margin-top: 4px;
-    line-height: 1.42;
+    max-width: none;
+    margin-top: 0;
+    padding-right: 36px;
+    line-height: 1.4;
   }
 
-  .cookie-banner a {
-    margin-top: 6px;
+  .cookie-close {
+    top: 0;
+    right: 0;
   }
 
   /* While the banner is open, lift the floating booking button above it. */
   body:has(.cookie-banner) .whatsapp-float {
-    bottom: 236px;
+    bottom: 146px;
   }
 
   .cookie-actions {

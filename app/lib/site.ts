@@ -77,6 +77,11 @@ export const legalEntity = {
   registeredOffice: "Via Epitaffio 15, 80014 Giugliano in Campania (NA)",
   pec: "lidoplayaluna@pec.it",
   email: "info@playaluna.it",
+  /** From the company registration record (visura camerale): e.g. "NA-1234567". Shown in the footer when filled in. */
+  rea: "",
+  /** Paid-up share capital, e.g. "10.000,00". Shown in the footer when filled in. */
+  shareCapital: "",
+  companyRegister: "Registro Imprese di Napoli",
 };
 
 export const hasLegalEntity = Boolean(legalEntity.name && legalEntity.vatNumber && legalEntity.registeredOffice);
@@ -114,17 +119,23 @@ export const openingHours = {
  * Pages using this must revalidate daily so the switch happens on its own.
  */
 export function seasonState(now: Date = new Date(), locale: "it" | "en" = "it") {
-  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome", month: "numeric", day: "numeric" }).formatToParts(now);
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome", year: "numeric", month: "numeric", day: "numeric" }).formatToParts(now);
+  const year = Number(parts.find((p) => p.type === "year")?.value);
   const month = Number(parts.find((p) => p.type === "month")?.value);
   const day = Number(parts.find((p) => p.type === "day")?.value);
   const lidoOpen = month >= 5 && month <= 9;
   const summer = lidoOpen || (month === 4 && day >= 15);
+  /** The next (or current) beach season, for off-season booking buttons ("Prenota per l'estate 2027"). */
+  const summerYear = month >= 10 ? year + 1 : year;
   const notice = lidoOpen
     ? undefined
     : summer
       ? locale === "en" ? "The beach opens on 1 May · Book your spot now" : "Il lido apre il 1° maggio · Prenota già ora il tuo posto"
       : locale === "en" ? "The beach reopens in May · Bar and restaurant open every day" : "Il lido riapre a maggio · Bar e ristorante aperti tutti i giorni";
-  return { summer, lidoOpen, notice };
+  const beachCta = summer
+    ? undefined
+    : locale === "en" ? `Book for summer ${summerYear}` : `Prenota per l’estate ${summerYear}`;
+  return { summer, lidoOpen, notice, summerYear, beachCta };
 }
 
 /** Confirmed facts for weddings and private events (pages, FAQ and structured data). */

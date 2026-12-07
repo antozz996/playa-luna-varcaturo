@@ -12,7 +12,7 @@ const contentSecurityPolicy = [
   "font-src 'self' data:",
   "media-src 'self'",
   "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.clarity.ms https://c.bing.com https://www.facebook.com https://connect.facebook.net https://aura-newsletter.vercel.app",
-  "object-src 'self'",
+  "object-src 'none'",
   "frame-src 'self'",
   "frame-ancestors 'none'",
   "base-uri 'self'",
@@ -26,13 +26,18 @@ const securityHeaders = [
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
 ];
 
-// Files in /public are not content-hashed: cache for a week, then revalidate.
-// Rename a file (e.g. add a suffix) when replacing it to bust caches immediately.
+// Files in /public are not content-hashed.
+// Photos and videos: cached for 30 days, so returning visitors do not download them again.
+// ALWAYS rename a photo or video when replacing it (e.g. add a suffix), or old copies stay in browsers for up to a month.
+// Menus and SVGs change more often: one week.
+const mediaCache = [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }];
 const staticAssetCache = [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }];
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   // Two root layouts ((it) with lang="it", (en) with lang="en") need a global 404 page.
   experimental: {
     globalNotFound: true,
@@ -40,8 +45,8 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
-      { source: "/images/:path*", headers: staticAssetCache },
-      { source: "/videos/:path*", headers: staticAssetCache },
+      { source: "/images/:path*", headers: mediaCache },
+      { source: "/videos/:path*", headers: mediaCache },
       { source: "/menus/:path*", headers: staticAssetCache },
       { source: "/:file*.svg", headers: staticAssetCache },
     ];

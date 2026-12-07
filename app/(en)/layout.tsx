@@ -7,6 +7,9 @@ import { WhatsappSource } from "@/app/components/whatsapp-source";
 import { NewsletterPopup } from "@/app/components/newsletter-popup";
 import { ui } from "@/app/lib/i18n";
 
+// Every page is regenerated at least weekly, so the footer year and seasonal dates never go stale.
+export const revalidate = 604800;
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://playaluna.it"),
   title: {
@@ -24,7 +27,10 @@ export const metadata: Metadata = {
     images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Playa Luna · Beach club and restaurant in Marina di Varcaturo, Naples" }],
   },
   twitter: { card: "summary_large_image" },
-  icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
+  icons: {
+    icon: [{ url: "/favicon.ico", sizes: "48x48" }, { url: "/favicon.svg", type: "image/svg+xml" }],
+    apple: "/apple-touch-icon.png",
+  },
 };
 
 export const viewport: Viewport = {

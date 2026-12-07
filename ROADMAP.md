@@ -166,3 +166,63 @@ Tutte le 7 fasi completate e online. Restano solo azioni fuori dal codice:
 - **Vercel Blob store**: si può eliminare (sul sito live non è referenziato nessun file Blob).
 - **Progetto Sanity** `7xx613y2`: si può archiviare dopo aver verificato il sito in produzione.
 - Controllare in console del browser su playaluna.it che GA e Clarity non vengano bloccati dalla CSP.
+
+---
+
+# Roadmap — audit checksito 7 dicembre 2026
+
+Audit passivo con 13 specialisti sul sito online (senza la newsletter, ancora solo in locale). Voto: **81/100**, nessun rilievo critico.
+Report completo: `checksito/playaluna.it-2026-12-07/REPORT.md` (ID dei rilievi tra parentesi).
+
+Già fatti o scelti in precedenza, quindi esclusi: codice fonte nei messaggi WhatsApp (`whatsapp-source.tsx`), pulsante pausa video, prezzi non pubblicati, consenso unico con Meta, `geo` omesso.
+
+## 1. Sistemazioni rapide (settimana 1, solo codice)
+- [~] Banner cookie su mobile ancora alto circa 235 px a 390×844: copre "Prenota un tavolo" ed "Eventi e matrimoni". Portarlo sotto i 110 px (UX-08).
+- [~] Footer IT/EN con REA, capitale sociale, Registro Imprese, PEC ed email: servono i dati dalla visura (LP-01).
+- [x] JSON-LD: blocchi orari 09:00-18:30 e 08:00-19:15 sovrapposti, estate con `validThrough 2026-09-30` scaduta. Validità invernale ott-apr ed estiva dall'anno corrente, pranzo 12:30-16 (ST-11).
+- [x] Meta description sotto i 160 caratteri: home 171, /contatti 183, /menu-ristorante 184, /en 182 (ST-09).
+- [x] `.card-number` con contrasto 1,76:1 da PageSpeed, da ricontrollare. `aria-label` del selettore lingua che contenga "EN" (AC-02, AC-05).
+- [~] Video MP4 da 3,7-3,9 MB: portarli sotto 1,2 MB su desktop e 500 KB su mobile. Cache `immutable` di 1 anno su /videos e /images, con file rinominati quando cambiano (PF-10, PF-05).
+- [x] "Private beach" → "Equipped beach"; voce "Menu" nella navigazione; 404 con header, footer e CTA WhatsApp (CB-11, UX-03, UX-11).
+- [x] `favicon.ico`, `apple-icon.png`, `manifest.ts`; `poweredByHeader: false`; `object-src 'none'`; COOP (QT-06, SI-05).
+- [x] Testi di azione da 11 px a 13-14 px; tap target di almeno 44 px su footer, breadcrumb e "Prenota" (UX-04, UX-06).
+
+## 2. Newsletter online in modo corretto (settimana 1-2)
+- [~] Prima del push dei 5 commit: in /privacy sostituire «Il sito non contiene moduli di raccolta dati»; allineare /en/privacy e /en/cookie; consenso separato e non preselezionato; double opt-in, link di disiscrizione, data di aggiornamento (LP-14).
+- [ ] Popup che compare dopo la scelta sui cookie e non copre le CTA; incentivo fuori stagione («ti avvisiamo all'apertura del lido 2027») (CR-08).
+- [x] Da ottobre ad aprile, CTA della spiaggia → "Prenota per l'estate 2027" o "Avvisami" invece di "Prenota" (CR-01).
+- [~] Privacy e cookie: Clarity registra anche le sessioni e le mappe di calore; impostare il masking "Strict" nel pannello (LP-05, AN-09).
+
+## 3. Fiducia e contatti (settimane 2-4)
+- [ ] Blocco "Dicono di noi" con 3-5 recensioni Google reali (nome, mese, fonte) e voto medio su home, /wedding, /eventi e /beach-club (CR-05).
+- [ ] URL della scheda Google in `hasMap` e `sameAs`; link "Lascia una recensione" in /contatti e nel footer (PO-04).
+- [ ] Email visibile in footer e /contatti; form breve per eventi e matrimoni con promessa di risposta e pagina /grazie (CR-03, CR-11).
+- [ ] _Da decidere_: prezzi indicativi "da €" o fasce di budget, oggi non pubblicati per scelta (CR-06).
+- [ ] _Da decidere_: "Personalizza" con consenso separato per statistiche e marketing, oggi consenso unico per scelta. Il Garante chiede un consenso per finalità (LP-03).
+
+## 4. Presenza esterna e misurazione (mese 2)
+- [ ] Schede con lo stesso NAP e un'unica formula di località: Google Business Profile, spiagge.it, TripAdvisor, TheFork, matrimonio.com/WeddingWire, Bing Places, Apple Business Connect (PO-08, PO-02, AI-06).
+- [ ] Nomi dei profili social uniformi; `alternateName` nel JSON-LD; aggiungere i nuovi profili a `sameAs` (PO-05, AI-04).
+- [ ] Bing Webmaster (import da Search Console); TXT `facebook-domain-verification` sul DNS (AN-08).
+- [ ] DMARC `p=none` → aggiungere `rua=`, poi quarantine e reject; verificare DKIM in cPanel (SI-09).
+- [ ] Key event GA4 per `department`, `generate_lead` per eventi e matrimoni; foglio mensile delle prenotazioni reali con codice fonte (AN-03).
+
+## 5. Contenuti e crescita (mesi 2-3)
+- [ ] /en/events, /en/wedding, /en/pool con FAQ, JSON-LD, hreflang e voce in llms.txt; togliere le voci "IT" dal menu EN (ST-14).
+- [ ] Nuovo titolo della home (cosa, dove, per chi) e fascia con 4 differenziatori: un evento per sera, 250 ospiti, Ischia e Procida, ristorante tutto l'anno (CB-01, CB-02).
+- [ ] /chi-siamo con storia, titolari, chef e referente eventi; brochure matrimoni in PDF e FAQ su caparra, sopralluogo, degustazione e fornitori (CB-10, CR-07).
+- [ ] Pagine /eventi/diciottesimi, /eventi/comunioni-battesimi, /eventi/feste-aziendali; spiaggia, ristorante e piscina a 600-800 parole con link contestuali (SC-02, SC-04, SC-05).
+- [ ] /novita con un articolo al mese in stagione; `lastModified` reale nella sitemap e x-default (SC-06, ST-06).
+
+## Registro audit dicembre
+
+| Data | Punti | Note |
+|---|---|---|
+| 2026-12-07 | Punti 1 e 2 (codice) | Branch `fix/checksito-2026-12`. Fatti: banner mobile da 235 a 140 px (testo corto, senza titolo, link in linea), JSON-LD con stagioni senza sovrapposizioni e sempre future (estate 2027-05-01→09-30, inverno 2026-10-01→2027-04-30), 4 meta description ≤160, `.card-number` più scuro, `aria-label` lingua "EN, English version", voce "Menu" nel menu, "Equipped beach", 404 con header, footer e CTA WhatsApp (tolto il doppio robots), favicon.ico, apple-touch-icon, manifest, `poweredByHeader: false`, COOP, `object-src 'none'`, security.txt, cache media 30 giorni (rinominare sempre i file sostituiti), testi di azione 12-14 px e link con area di tocco 44 px, footer con sede legale, PEC, email e pulsante "Preferenze cookie", CTA spiaggia fuori stagione "Prenota per l'estate 2027", Clarity con mappe di calore e registrazioni in privacy e cookie IT/EN (date 7/12/2026), pagine rigenerate almeno ogni settimana. lint, tipi e test 42/42 OK; verificato nel browser a 390 e 1440 px. |
+
+Restano aperti:
+- **Banner**: a 390×844 copre ancora le CTA della hero (stanno in fondo allo schermo). Il pulsante "Prenota" dell'header resta visibile. Serve una scelta: banner in alto, oppure hero più compatta su mobile.
+- **Footer**: REA e capitale sociale da inserire in `legalEntity` (`app/lib/site.ts`) dalla visura.
+- **Video**: non ricodificati sotto 1,2 MB perché va contro la regola "1080p, max 2 Mbps" del 9/11. Da decidere.
+- **Newsletter**: privacy IT/EN già allineate in locale; double opt-in e popup dopo il banner da verificare dopo il deploy.
+- **Clarity**: impostare il masking "Strict" nel pannello (azione tua).

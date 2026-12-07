@@ -5,7 +5,7 @@ import { hoursLabel, pageOpenGraph } from "@/app/lib/site";
 
 const title = "Restaurant menu";
 const description =
-  `The 2026 menu of Playa Luna restaurant in Marina di Varcaturo, near Naples: seafood starters, pasta, fish mains, desserts, wines and drinks, with prices and allergens. Lunch every day ${hoursLabel.lunch}.`;
+  `The 2026 menu of Playa Luna restaurant in Marina di Varcaturo: seafood starters, pasta, fish, desserts, wines and drinks, with prices and allergens. Lunch ${hoursLabel.lunch}.`;
 
 export const metadata: Metadata = {
   title,

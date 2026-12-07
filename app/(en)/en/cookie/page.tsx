@@ -63,7 +63,7 @@ export default function CookiePageEn() {
       <article className="legal-page shell">
         <p className="eyebrow">Preferences</p>
         <h1>Cookie Policy</h1>
-        <p className="legal-updated">Last updated: 10 November 2026</p>
+        <p className="legal-updated">Last updated: 7 December 2026</p>
         <p>
           This is an English translation for convenience. In case of discrepancy, the{" "}
           <Link href="/cookie" hrefLang="it">Italian version</Link> prevails.
@@ -76,8 +76,9 @@ export default function CookiePageEn() {
         <h2>Analytics cookies (only with consent)</h2>
         <p>
           Google Analytics and Microsoft Clarity are loaded <strong>only after you press “Accept”</strong>. Before
-          consent the site sends no data to Google or Microsoft. We use them for aggregate statistics and to understand
-          how to improve the pages; we do not use them for advertising. Data may be transferred to the United States as
+          consent the site sends no data to Google or Microsoft. We use them for statistics and to understand how to
+          improve the pages: Clarity creates heatmaps and session recordings (movements, clicks and scrolling, with
+          text masked). We do not use them for advertising. Data may be transferred to the United States as
           described in the <Link href="/en/privacy">privacy policy</Link>.
         </p>
         <CookieTable caption="Analytics cookies" rows={analytics} />

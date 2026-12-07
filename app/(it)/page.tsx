@@ -22,7 +22,7 @@ export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: { absolute: "Playa Luna | Beach club e ristorante sul mare a Varcaturo" },
-  description: "Beach club, ristorante sul mare, piscina per bambini ed eventi a Marina di Varcaturo. Lido aperto da maggio a settembre, ristorante tutto l'anno. Prenota su WhatsApp.",
+  description: "Lido, ristorante sul mare, piscina per bambini ed eventi a Marina di Varcaturo. Spiaggia da maggio a settembre, ristorante tutto l'anno. Prenota su WhatsApp.",
   alternates: languageAlternates("it", "/"),
 };
 
@@ -157,7 +157,7 @@ export default function Home() {
               <li><span>03</span> Docce e servizi</li>
               <li><span>04</span> Area family</li>
             </ul>
-            <a className="pill-button dark" href={beachWhatsapp} target="_blank" rel="noreferrer" data-event="whatsapp_beach">Prenota il tuo posto <span aria-hidden="true">↗</span></a>
+            <a className="pill-button dark" href={beachWhatsapp} target="_blank" rel="noreferrer" data-event="whatsapp_beach">{season.beachCta ?? "Prenota il tuo posto"} <span aria-hidden="true">↗</span></a>
           </div>
           <figure className="beach-main-image">
             <PageMedia

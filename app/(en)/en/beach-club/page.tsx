@@ -9,7 +9,7 @@ export const revalidate = 86400;
 
 const title = "Beach club in Marina di Varcaturo, near Naples";
 const description =
-  `Private beach with umbrellas and sunbeds, bar and family facilities at Playa Luna, Marina di Varcaturo near Naples. Open every day ${hoursLabel.lido} from May to September.`;
+  `Equipped beach with umbrellas and sunbeds, bar and family facilities at Playa Luna, Marina di Varcaturo near Naples. Open every day ${hoursLabel.lido}, May to September.`;
 
 export const metadata: Metadata = {
   title,
@@ -48,13 +48,13 @@ export default function BeachClubPageEn() {
       detailImage="/images/playa-luna/beachclub/detail-dsc00166.webp"
       detailAlt="Sea view from the Mediterranean spaces of Playa Luna"
       features={[
-        "Private beach with umbrellas and sunbeds",
+        "Equipped beach with umbrellas and sunbeds",
         "Lifeguard, showers, changing rooms and Wi-Fi",
         "Bar and restaurant for lunch",
         "Free parking, pets welcome, accessible venue",
       ]}
       faqs={beachFaqsEn}
-      ctaLabel="Book your spot on WhatsApp"
+      ctaLabel={`${seasonState(new Date(), "en").beachCta ?? "Book your spot"} on WhatsApp`}
       telephone={beachPhoneNumber}
       schemaType="Beach"
     />

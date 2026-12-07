@@ -26,7 +26,7 @@ export const revalidate = 604800;
 
 const title = "Contatti, orari e come arrivare";
 const description =
-  `Orari, telefono e indicazioni per Playa Luna a Marina di Varcaturo: lido ${hoursLabel.lido} e bar ${hoursLabel.barSummer} da maggio a settembre, bar ${hoursLabel.barWinter} da ottobre ad aprile, pranzo ${hoursLabel.lunch} tutto l'anno.`;
+  `Orari, telefoni e indicazioni per Playa Luna a Marina di Varcaturo: lido ${hoursLabel.lido} da maggio a settembre, bar ${hoursLabel.barWinter} d'inverno, pranzo ${hoursLabel.lunch} tutto l'anno.`;
 
 export const metadata: Metadata = {
   title,

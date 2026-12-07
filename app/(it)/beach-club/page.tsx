@@ -52,7 +52,7 @@ export default function BeachClubPage() {
         "Parcheggio gratuito, animali ammessi, struttura accessibile",
       ]}
       faqs={beachFaqs}
-      ctaLabel="Prenota il tuo posto su WhatsApp"
+      ctaLabel={`${seasonState().beachCta ?? "Prenota il tuo posto"} su WhatsApp`}
       telephone={beachPhoneNumber}
       schemaType="Beach"
     />
