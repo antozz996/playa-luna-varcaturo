@@ -48,7 +48,7 @@ function whatsapp(number: string, lines: string[]) {
 export const whatsappLinks: Record<Locale, { beach: string; restaurant: string; events: string; wedding: string }> = {
   it: { beach: beachWhatsapp, restaurant: restaurantWhatsapp, events: eventWhatsapp, wedding: weddingWhatsapp },
   en: {
-    beach: whatsapp("393271915427", ["Hi Playa Luna, I'd like to book at the beach.", "Date: ", "People: ", "Umbrella or sunbeds: "]),
+    beach: whatsapp("393939863170", ["Hi Playa Luna, I'd like to book at the beach.", "Date: ", "People: ", "Umbrella or sunbeds: "]),
     restaurant: whatsapp("393924053169", ["Hi Playa Luna, I'd like to book a table for lunch.", "Date: ", "Time: ", "People: "]),
     events: whatsapp("393505908393", ["Hi Playa Luna, I'd like information about an event.", "Type of event: ", "Date or period: ", "Guests: "]),
     wedding: whatsapp("393505908393", ["Hi Playa Luna, we are planning our wedding.", "Date or period: ", "Guests: ", "Indicative budget: "]),
