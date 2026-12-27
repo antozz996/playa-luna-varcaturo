@@ -25,16 +25,16 @@ function whatsapp(number: string, lines: string[]) {
   return `https://wa.me/${number}?text=${encodeURIComponent(lines.join("\n"))}`;
 }
 
-export const beachPhoneNumber = "+39 327 191 5427";
-export const beachPhoneHref = "tel:+393271915427";
-export const beachWhatsapp = whatsapp("393271915427", [
+export const beachPhoneNumber = "+39 393 986 3170";
+export const beachPhoneHref = "tel:+393939863170";
+export const beachWhatsapp = whatsapp("393939863170", [
   "Ciao Playa Luna, vorrei prenotare in spiaggia.",
   "Data: ",
   "Persone: ",
   "Ombrellone o lettini: ",
 ]);
 
-export const poolWhatsapp = whatsapp("393271915427", [
+export const poolWhatsapp = whatsapp("393939863170", [
   "Ciao Playa Luna, vorrei informazioni sulla piscina per bambini.",
   "Data: ",
   "Adulti e bambini: ",
